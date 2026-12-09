@@ -17,6 +17,7 @@ export interface Project {
   id: string;
   title: string;
   context: string;
+  year?: string;
   description: string;
   technologies: TechnologyId[];
   screenshot: string;
@@ -259,6 +260,7 @@ export const legacyProjects: Project[] = [
     id: 'personal-page-2021',
     title: 'Página web personal',
     context: 'Selección Río Software',
+    year: '2021',
     description: 'Primera versión de este sitio, responsiva y con menú en JavaScript.',
     technologies: ['html', 'css', 'javascript'],
     screenshot: 'personal-page-2021.png',
@@ -272,6 +274,7 @@ export const legacyProjects: Project[] = [
     id: 'vital-signs-bot',
     title: 'Bot de registro de signos vitales',
     context: 'Universidad Autónoma de Manizales',
+    year: '2021',
     description: 'Bot de Telegram en Python para registrar y seguir los signos vitales de pacientes. Proyecto en equipo.',
     technologies: ['python', 'telegram'],
     screenshot: 'vital-signs-bot.png',
@@ -295,6 +298,7 @@ export const legacyProjects: Project[] = [
     id: 'equipres',
     title: 'EQUIPRES',
     context: 'Universidad Cooperativa de Colombia',
+    year: '2013',
     description: 'Aplicación para administrar el préstamo de equipos de la sala de sistemas.',
     technologies: ['visualbasic'],
     screenshot: 'equipres.png',

@@ -45,7 +45,7 @@ const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
     )}
   </div>
   <div class="project-card__body">
-    <p class="project-card__context">{project.context}</p>
+    <p class="project-card__context">{project.context}{project.year && ` · ${project.year}`}</p>
     <h3 class="project-card__title" id={titleId}>{project.title}</h3>
     <p class="project-card__description">{project.description}</p>
     {project.privateCode && (
