@@ -1,0 +1,251 @@
+---
+import { Picture } from 'astro:assets';
+import heroImage from '../assets/profile/hero.png';
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="hero__role hero__animate" style="--delay: 0ms">{profile.role}</p>
+      <h1 class="hero__title hero__animate" id="hero-title" style="--delay: 80ms">
+        {profile.headline[0]} <strong>{profile.headline[1]}</strong>
+      </h1>
+      <p class="hero__tagline hero__animate" style="--delay: 160ms">{profile.tagline}</p>
+      <p class="hero__location hero__animate" style="--delay: 220ms">
+        <Icon name="pin" class="hero__location-icon" />
+        {profile.location}
+      </p>
+      <div class="hero__actions hero__animate" style="--delay: 280ms">
+        <a class="button button--primary" href="#contacto">
+          Contactar
+          <Icon name="arrow-right" />
+        </a>
+        <a class="button button--ghost" href="#proyectos">Ver proyectos</a>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <div class="hero__ring" aria-hidden="true"></div>
+      <Picture
+        src={heroImage}
+        formats={['avif', 'webp']}
+        widths={[320, 480, 640, 864]}
+        sizes="(min-width: 1024px) 420px, (min-width: 768px) 360px, 72vw"
+        alt={`Retrato de ${profile.fullName}`}
+        class="hero__photo"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+  <a class="hero__scroll" href="#perfil" aria-label="Bajar al perfil">
+    <Icon name="arrow-down" />
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-block: clamp(3rem, 2rem + 5vw, 6rem) clamp(4.5rem, 3rem + 5vw, 7rem);
+    background:
+      radial-gradient(120% 90% at 100% 0%, #f7c27d 0%, transparent 55%),
+      linear-gradient(160deg, var(--color-orange) 0%, #f0963a 100%);
+  }
+
+  .hero__glow {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    animation: hero-float 14s ease-in-out infinite alternate;
+  }
+
+  .hero__glow--one {
+    top: -8rem;
+    left: -6rem;
+    width: 22rem;
+    height: 22rem;
+    background: #ffd9a3;
+  }
+
+  .hero__glow--two {
+    right: 10%;
+    bottom: -10rem;
+    width: 26rem;
+    height: 26rem;
+    background: rgb(191 38 4 / 0.35);
+    animation-delay: -6s;
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero__media {
+    position: relative;
+    justify-self: center;
+    width: min(72vw, 20rem);
+    order: -1;
+    animation: hero-photo 0.75s var(--ease-out) 0.12s both;
+  }
+
+  .hero__ring {
+    position: absolute;
+    inset: -0.875rem;
+    border: 2px dashed rgb(31 27 23 / 0.35);
+    border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+    animation: hero-spin 40s linear infinite;
+  }
+
+  .hero__photo,
+  .hero__media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 42% 58% 48% 52% / 46% 44% 56% 54%;
+    border: 6px solid #fff;
+    box-shadow: var(--shadow-lg);
+    background: #fff;
+  }
+
+  .hero__role {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.55);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .hero__title {
+    font-size: clamp(2.75rem, 1.8rem + 4.6vw, 5.25rem);
+    line-height: 1.02;
+  }
+
+  .hero__title strong {
+    display: block;
+    font-weight: 400;
+    color: #fff;
+    -webkit-text-stroke: 5px var(--color-ink);
+    paint-order: stroke fill;
+  }
+
+  .hero__tagline {
+    max-width: 36rem;
+    margin-top: 1.25rem;
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  }
+
+  .hero__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  .hero__location :global(.hero__location-icon) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-red);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero__animate {
+    animation: hero-rise 0.6s var(--ease-out) both;
+    animation-delay: var(--delay);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid rgb(31 27 23 / 0.5);
+    border-radius: 50%;
+    color: var(--color-ink);
+    transform: translateX(-50%);
+    animation: hero-bounce 2.4s ease-in-out 1.2s infinite;
+  }
+
+  .hero__scroll :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero__media {
+      width: 22.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__inner {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+    }
+
+    .hero__media {
+      order: 0;
+      width: 26.25rem;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.75rem);
+    }
+  }
+
+  @keyframes hero-photo {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) scale(0.94);
+    }
+  }
+
+  @keyframes hero-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes hero-float {
+    to {
+      transform: translate(2.5rem, 1.5rem) scale(1.08);
+    }
+  }
+
+  @keyframes hero-bounce {
+    0%,
+    100% {
+      transform: translate(-50%, 0);
+    }
+    50% {
+      transform: translate(-50%, 0.4rem);
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logoFull from '../assets/brand/logo-full.svg';
+import { profile } from '../data/profile';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <Image src={logoFull} alt="Elan-SK Soft" width={180} height={70} class="site-footer__logo" />
+    <p class="site-footer__text">© {year} {profile.fullName} · Hecho con Astro</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 2rem;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .site-footer__logo {
+    width: 11.25rem;
+    height: auto;
+  }
+
+  .site-footer__text {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+</style>
