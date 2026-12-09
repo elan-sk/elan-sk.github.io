@@ -15,8 +15,9 @@ export const experience: ExperienceItem[] = [
     location: 'Remoto desde Quibdó',
     current: true,
     highlights: [
+      'Lidera el equipo de desarrollo y la gestión de los proyectos, de la planeación a la entrega, sin dejar de programar.',
       'Sitios y aplicaciones para clientes de la agencia en WordPress, Drupal, Next.js y Astro, como el multisitio Drupal de Palmaco, Palmarote y ESC.',
-      'Implementé el desarrollo asistido por IA en la empresa: biblioteca de componentes, flujos con agentes y el gestor de proyectos ProjectManagerSK.',
+      'Implementó el desarrollo asistido por IA en la empresa: biblioteca de componentes, flujos con agentes y el gestor de proyectos ProjectManagerSK.',
     ],
   },
   {
@@ -31,7 +32,7 @@ export const experience: ExperienceItem[] = [
     period: 'Ene 2017 – Nov 2021',
     highlights: [
       'Seguimiento a los programas Familias en Acción e Ingreso Solidario en el Chocó.',
-      'Creé «Ruta del Saber», un juego de preguntas en Visual Basic para capacitar a los equipos.',
+      'Creó «Ruta del Saber», un juego de preguntas en Visual Basic para capacitar a los equipos.',
     ],
   },
   {

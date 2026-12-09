@@ -13,6 +13,11 @@ const technology: Technology = technologies[id];
 <li class="tech-tag" style={`--tech-color: ${technology.color}; --tag-index: ${index};`}>
   {technology.path ? (
     <svg class="tech-tag__icon" viewBox="0 0 24 24" aria-hidden="true"><path d={technology.path} /></svg>
+  ) : technology.monogram ? (
+    <svg class="tech-tag__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="24" height="24" rx="5" />
+      <text class="tech-tag__monogram" x="12" y="16.5" text-anchor="middle">{technology.monogram}</text>
+    </svg>
   ) : (
     <span class="tech-tag__dot" aria-hidden="true"></span>
   )}
@@ -50,6 +55,14 @@ const technology: Technology = technologies[id];
     height: 0.875rem;
     flex: none;
     fill: var(--tech-color);
+  }
+
+  .tech-tag__monogram {
+    fill: #fff;
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
   }
 
   .tech-tag__dot {

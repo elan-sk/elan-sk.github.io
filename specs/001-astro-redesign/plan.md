@@ -100,3 +100,44 @@ Workflow en `.github/workflows/deploy.yml` para la rama `master` (la doc usa `ma
 - Script de chequeo sobre `dist/`: un solo `h1`; ningún `<a>` dentro de las tarjetas de proyecto; ninguna imagen de `Estudios`; no aparecen teléfono, Facebook ni YouTube; existen `dist/WPG/index.html` y las otras 3 subpáginas idénticas a las de master (`diff -r`); cada proyecto tiene imagen; todo `<img>` tiene `alt`.
 - Contraste AA calculado con los colores de `global.css` (texto, etiquetas, botón).
 - Prueba visual (móvil 375, tablet 800, escritorio 1440 y 320 px): con Playwright sin ventana sobre `npm run preview`, en una sola pasada; si prefieres verla tú, te dejo el link local.
+
+---
+
+# Cambio de alcance 2026-12-08 (RF-25 a RF-35)
+
+Diagrama: [change-diagram-2.png](change-diagram-2.png)
+
+## Inventario de impacto
+| Consumidor | Estado |
+|---|---|
+| `ProjectCard` (grilla y compacta) | ✅ imagen como botón, botón de enlace, etiqueta corta (RF-6, 26, 27, 31) |
+| `ProjectsSection` | ✅ monta una sola ventana de galería para toda la sección (RF-27) |
+| `HeroSection`, `BaseLayout` (título, descripción, Open Graph) | ✅ toman el rol nuevo de `profile.ts` (RF-32) |
+| `AboutSection` y grupos de stack | ✅ bloque «IA aplicada», Wagtail y Django (RF-32, 33) |
+| `SiteHeader` (logo) | ✅ PNG 1x/2x/3x generado desde el mismo SVG (RF-34); el logo del pie es grande y no lo necesita, se revisa igual |
+| `scripts/reveal.ts`, `navigation.ts` | ➖ no cambian: la ventana vive fuera de las secciones observadas |
+| `verify-build.mjs` | ✅ 16 tarjetas, enlaces solo a la lista permitida, galerías de 3 a 6 en recientes, sin enlaces en privados (RF-25, 26, 27) |
+| Subpáginas de `public/` | ➖ no se tocan |
+| Hoja de vida (`~/Documentos/HOJA DE VIDA/cv.md`) | ✅ nueva, con los textos de `profile.ts` y la entrevista (RF-35) |
+
+## Archivos
+- `src/data/projects.ts`: campos `link?: { label, url }` y `gallery?: { image, title, text }[]`; Racafé y Crecer; textos de cada galería.
+- `src/assets/projects/<id>/NN-<tema>.png`: capturas de la galería (la portada actual sigue siendo la primera).
+- `src/components/ProjectGallery.astro` (nuevo): un `<dialog>` nativo con la estructura del carrusel. Cada tarjeta trae su contenido en un `<template>` con `<Picture>` optimizado, así no se descarga ninguna captura de la galería hasta abrirla.
+- `src/scripts/gallery.ts` (nuevo): abre con el contenido del `<template>`, flechas, teclado (← → Esc), deslizar con el dedo (pointer events), «n / total», puntos; `showModal()` da el foco atrapado y Escape; al cerrar devuelve el foco a la tarjeta.
+- `src/data/profile.ts`, `AboutSection.astro`, `technologies.ts`, `SiteHeader.astro`, `scripts/verify-build.mjs`.
+
+## Reutilización
+- Botones con las clases `.button` existentes; íconos con `Icon.astro` (se agregan flecha izquierda, cerrar y enlace externo).
+- Capturas con las herramientas del scratchpad (`capture.mjs`, `compose.mjs`, `pmsk.mjs`) y el Chrome del usuario (autorizado para este pedido).
+- Carrusel construido desde cero sobre `<dialog>`: no hay uno en el proyecto y una librería (Swiper) suma ~40 KB para un solo uso.
+
+## Decisión técnica
+- Galería en `<dialog>` con `<template>` por tarjeta. Alternativa descartada: una página por proyecto, porque pediste ventana emergente y saca a la persona del recorrido.
+- Logo: PNG de 132 px (3x) con `getImage` desde el SVG y `srcset` 1x/2x/3x. Alternativa descartada: simplificar el vector, porque cambia la marca.
+
+## Capturas de la galería
+Con tu Chrome cuando el sitio es público o de pruebas, y con el navegador sin ventana cuando hace falta iniciar sesión en local. Apps privadas solo con datos de ejemplo (PMSK: proyecto y usuario temporales que se borran al terminar; Impulso-SK: usuario demo; PrecioJusto: nombres de ejemplo). Nada de datos de clientes, correos, teléfonos ni tokens.
+
+## Verificación
+`npm run check`, `npm run build`, `npm run verify` y una pasada en Chrome: abrir, pasar, cerrar con Escape, teclado y celular (375 px).

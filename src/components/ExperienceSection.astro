@@ -3,7 +3,7 @@ import { experience } from '../data/experience';
 import SectionHeading from './SectionHeading.astro';
 ---
 
-<section class="section section--tinted" id="experiencia" aria-labelledby="experiencia-title">
+<section class="section" id="experiencia" aria-labelledby="experiencia-title">
   <div class="container">
     <SectionHeading eyebrow="Experiencia" title="Trayectoria" id="experiencia-title" description="Del soporte técnico al desarrollo web full stack." />
     <ol role="list" class="timeline">
@@ -75,13 +75,6 @@ import SectionHeading from './SectionHeading.astro';
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     background: var(--color-bg);
-    transition: transform 0.35s var(--ease-out), box-shadow 0.35s, border-color 0.35s;
-  }
-
-  .timeline__card:hover {
-    transform: translateX(0.25rem);
-    border-color: color-mix(in srgb, var(--color-orange) 60%, var(--color-line));
-    box-shadow: var(--shadow-sm);
   }
 
   .timeline__period {
@@ -94,17 +87,18 @@ import SectionHeading from './SectionHeading.astro';
   }
 
   .timeline__badge {
-    padding: 0.125rem 0.5rem;
+    padding: 0.0625rem 0.5rem;
+    line-height: 1.5;
     border-radius: 999px;
     background: var(--color-red);
     color: #fff;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
   .timeline__role {
-    margin-top: 0.25rem;
+    margin-top: 0.5rem;
     font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   }
 

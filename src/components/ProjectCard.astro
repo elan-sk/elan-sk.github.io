@@ -13,19 +13,31 @@ const { project, variant = 'featured' } = Astro.props;
 const screenshot = getScreenshot(project.screenshot);
 const titleId = `${project.id}-title`;
 const imageSizes = variant === 'featured' ? '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 200px, 40vw';
+const slides = (variant === 'featured' && project.gallery?.length
+  ? project.gallery
+  : [{ image: project.screenshot, title: project.title, text: project.description }]
+).map((slide) => ({ ...slide, metadata: getScreenshot(slide.image) }));
+const galleryLabel = slides.length > 1 ? `Ver galería de ${project.title} (${slides.length} imágenes)` : `Ver imagen de ${project.title} en grande`;
+const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
 ---
 
-<article class:list={['project-card', `project-card--${variant}`]} tabindex="0" aria-labelledby={titleId} data-reveal>
+<article class:list={['project-card', `project-card--${variant}`]} aria-labelledby={titleId} data-project={project.title} data-reveal>
   <div class="project-card__media">
     {screenshot ? (
-      <Picture
-        src={screenshot}
-        formats={['avif', 'webp']}
-        widths={variant === 'featured' ? [400, 640, 800] : [240, 400]}
-        sizes={imageSizes}
-        alt={project.screenshotAlt}
-        class="project-card__image"
-      />
+      <button type="button" class="project-card__open" aria-haspopup="dialog" aria-label={galleryLabel} data-gallery-open>
+        <Picture
+          src={screenshot}
+          formats={['avif', 'webp']}
+          widths={variant === 'featured' ? [400, 640, 800] : [240, 400]}
+          sizes={imageSizes}
+          alt={project.screenshotAlt}
+          class="project-card__image"
+        />
+        <span class="project-card__hint" aria-hidden="true">
+          <Icon name="images" />
+          {slides.length > 1 ? slides.length : 'Ampliar'}
+        </span>
+      </button>
     ) : (
       <div class="project-card__placeholder" aria-hidden="true">
         <span>{project.title.charAt(0)}</span>
@@ -39,13 +51,43 @@ const imageSizes = variant === 'featured' ? '(min-width: 1024px) 380px, (min-wid
     {project.privateCode && (
       <p class="project-card__private">
         <Icon name="lock" />
-        Código privado · demo a solicitud
+        Código privado
       </p>
     )}
     <ul role="list" class="project-card__tags" aria-label="Tecnologías">
       {project.technologies.map((id, index) => <TechTag id={id} index={index} />)}
     </ul>
+    {project.links?.length && (
+      <ul role="list" class="project-card__links">
+        {project.links.map((link) => (
+          <li>
+            <a class="project-card__link" href={link.url} target="_blank" rel="noopener noreferrer">
+              <Icon name={linkIcons[link.kind]} />
+              {link.label}
+              <span class="sr-only">de {project.title} (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
+  {screenshot && (
+    <template data-gallery-slides>
+      {slides.map((slide, index) => (
+        <figure class="gallery-slide" hidden={index > 0}>
+          <div class="gallery-slide__media">
+            {slide.metadata && (
+              <Picture src={slide.metadata} formats={['avif', 'webp']} widths={[800, 1280, 1600]} sizes="(min-width: 1024px) 56rem, 100vw" alt={slide.title} loading="eager" />
+            )}
+          </div>
+          <figcaption class="gallery-slide__text">
+            <h3 class="gallery-slide__title">{slide.title}</h3>
+            <p class="gallery-slide__body">{slide.text.split(/\*\*(.+?)\*\*/).map((part, position) => (position % 2 ? <strong>{part}</strong> : part))}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </template>
+  )}
 </article>
 
 <style>
@@ -66,16 +108,92 @@ const imageSizes = variant === 'featured' ? '(min-width: 1024px) 380px, (min-wid
       border-color 0.45s;
   }
 
-  .project-card:hover,
-  .project-card:focus-visible {
-    translate: 0 -0.375rem;
+  :global(li:hover) > .project-card,
+  .project-card:focus-within {
+    translate: 0 -0.25rem;
     border-color: color-mix(in srgb, var(--color-orange) 55%, var(--color-line));
     box-shadow: var(--shadow-lg);
   }
 
-  .project-card:focus-visible {
+  .project-card__open {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .project-card__open:focus-visible {
     outline: 3px solid var(--color-red);
-    outline-offset: 3px;
+    outline-offset: -3px;
+  }
+
+  .project-card__hint {
+    display: inline-flex;
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: rgb(31 27 23 / 0.78);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    transition:
+      background-color 0.3s,
+      translate 0.3s var(--ease-out);
+  }
+
+  .project-card__hint :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .project-card__open:hover .project-card__hint,
+  .project-card__open:focus-visible .project-card__hint {
+    background: var(--color-red);
+    translate: 0 -0.125rem;
+  }
+
+  .project-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1.25rem;
+    margin-bottom: -0.75rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .project-card__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    gap: 0.375rem;
+    color: var(--color-red);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .project-card__link :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .project-card__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .project-card__link:focus-visible {
+    outline: 3px solid var(--color-red);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
   }
 
   .project-card__media {
@@ -91,12 +209,14 @@ const imageSizes = variant === 'featured' ? '(min-width: 1024px) 380px, (min-wid
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: transform 0.8s var(--ease-out);
+    transform-origin: top center;
+    backface-visibility: hidden;
+    transition: transform 0.6s var(--ease-out);
   }
 
-  .project-card:hover .project-card__media :global(img),
-  .project-card:focus-visible .project-card__media :global(img) {
-    transform: scale(1.05);
+  :global(li:hover) > .project-card .project-card__media :global(img),
+  .project-card:focus-within .project-card__media :global(img) {
+    transform: scale(1.025);
   }
 
   .project-card__placeholder {
@@ -158,6 +278,7 @@ const imageSizes = variant === 'featured' ? '(min-width: 1024px) 380px, (min-wid
     gap: 0.4rem;
     margin-top: auto;
     padding-top: 0.75rem;
+    padding-bottom: 0.25rem;
   }
 
   .project-card--compact {
