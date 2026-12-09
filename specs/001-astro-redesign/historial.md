@@ -110,3 +110,4 @@
 - 2026-12-09 — Galería no circular (pedido del usuario): en la primera imagen «anterior» queda desactivada y en la última «siguiente»; teclado y deslizar no dan la vuelta.
 - 2026-12-09 — Pedido del usuario: el encabezado es transparente mientras está sobre el banner naranja del inicio (texto oscuro y subrayado oscuro para contrastar con el naranja) y vuelve al fondo claro sólido con los colores actuales al pasarlo. El banner sube detrás del encabezado sin mover su contenido. Con el menú del celular abierto, siempre sólido.
 - 2026-12-09 — Encabezado: transparente solo arriba del todo; en cuanto la página se mueve pasa a blanco (el texto del banner se leía mal debajo del encabezado transparente).
+- 2026-12-09 — Tarjetas de proyecto: cursor de manito sobre la imagen; la lupa queda solo dentro de la galería, donde hay zoom.
