@@ -8,7 +8,7 @@ const logoSizes = await Promise.all([44, 88, 132].map((width) => getImage({ src:
 const logoSrcset = logoSizes.map((image, index) => `${image.src} ${index + 1}x`).join(', ');
 ---
 
-<header class="site-header" data-site-header>
+<header class="site-header" data-site-header data-over-hero="true">
   <div class="container site-header__inner">
     <a class="site-header__brand" href="#inicio" aria-label={`${profile.brand}, ir al inicio`}>
       <img src={logoSizes[0].src} srcset={logoSrcset} alt="" width="44" height="44" class="site-header__logo" decoding="async" />
@@ -41,7 +41,13 @@ const logoSrcset = logoSizes.map((image, index) => `${image.src} ${index + 1}x`)
     height: var(--header-height);
     background: var(--color-bg);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.3s, box-shadow 0.3s, translate 0.35s var(--ease-out);
+    transition: border-color 0.3s, box-shadow 0.3s, translate 0.35s var(--ease-out), background-color 0.35s;
+  }
+
+  :global(.js) .site-header[data-over-hero='true'] {
+    border-bottom-color: transparent;
+    background: transparent;
+    box-shadow: none;
   }
 
   .site-header[data-hidden='true'] {
@@ -135,6 +141,25 @@ const logoSrcset = logoSizes.map((image, index) => `${image.src} ${index + 1}x`)
 
   .site-header__toggle {
     display: none;
+  }
+
+  @media (min-width: 768px) {
+    :global(.js) .site-header[data-over-hero='true'] .site-header__link {
+      color: rgb(31 27 23 / 0.78);
+    }
+
+    :global(.js) .site-header[data-over-hero='true'] .site-header__link:hover,
+    :global(.js) .site-header[data-over-hero='true'] .site-header__link[aria-current='true'] {
+      color: var(--color-ink);
+    }
+
+    :global(.js) .site-header[data-over-hero='true'] .site-header__link:hover {
+      background: rgb(255 255 255 / 0.35);
+    }
+
+    :global(.js) .site-header[data-over-hero='true'] .site-header__link::after {
+      background: var(--color-ink);
+    }
   }
 
   @media (max-width: 767px) {
