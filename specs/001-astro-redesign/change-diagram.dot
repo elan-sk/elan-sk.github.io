@@ -1,0 +1,33 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.6; fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fontcolor="#212121", penwidth=1.2];
+  edge [color="#424242", fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_before { label="Antes (rama master)"; fontsize=12; color="#9E9E9E";
+    old_html [label="index.html\n(todo el contenido a mano)", fillcolor="#FFCDD2", color="#C62828"];
+    old_css [label="scss/ · css/ · estilo.min.css\nfonts/ · icomoon/", fillcolor="#FFCDD2", color="#C62828"];
+    diplomas [label="images/Estudios\n(diplomas)", fillcolor="#FFCDD2", color="#C62828"];
+    old_imgs [label="images/ (foto, logo,\ncapturas viejas, íconos)", fillcolor="#FFE0B2", color="#EF6C00"];
+    subpages [label="WPG · QuizColfondos\nRETO1JS-RS · PDFestudios", fillcolor="#E0E0E0", color="#757575"];
+    legacy [label="GitHub Pages «legacy»\npublica master tal cual", fillcolor="#FFCDD2", color="#C62828"];
+  }
+
+  subgraph cluster_after { label="Después (Astro)"; fontsize=12; color="#9E9E9E";
+    data [label="src/data/\nperfil · experiencia · proyectos\nestudios · docencia · tecnologías", fillcolor="#C8E6C9", color="#2E7D32"];
+    comps [label="src/components/\nuna sección por componente\n+ ProjectCard · TechTag", fillcolor="#C8E6C9", color="#2E7D32"];
+    layout [label="src/layouts/BaseLayout\n(head, SEO, fuentes, estilos)", fillcolor="#C8E6C9", color="#2E7D32"];
+    page [label="src/pages/index.astro", fillcolor="#C8E6C9", color="#2E7D32"];
+    scripts [label="src/scripts/\nmenú · animaciones", fillcolor="#C8E6C9", color="#2E7D32"];
+    assets [label="src/assets/\nfoto · logo · capturas nuevas", fillcolor="#C8E6C9", color="#2E7D32"];
+    pub [label="public/\nsubpáginas viejas + favicon", fillcolor="#C8E6C9", color="#2E7D32"];
+    action [label="GitHub Actions\ncompila y publica", fillcolor="#C8E6C9", color="#2E7D32"];
+    site [label="elan-sk.github.io", fillcolor="#E0E0E0", color="#757575"];
+  }
+
+  old_html -> legacy [style=dashed]; old_css -> legacy [style=dashed]; diplomas -> legacy [style=dashed];
+  legacy -> site [style=dashed];
+  old_imgs -> assets [label="se reutilizan"];
+  subpages -> pub [label="se mueven sin cambios"];
+  data -> comps; comps -> page; layout -> page; scripts -> layout; assets -> comps;
+  page -> action; pub -> action; action -> site;
+}

@@ -1,0 +1,26 @@
+---
+import AboutSection from '../components/AboutSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import EducationSection from '../components/EducationSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import TeachingSection from '../components/TeachingSection.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main id="contenido">
+    <HeroSection />
+    <AboutSection />
+    <ProjectsSection />
+    <ExperienceSection />
+    <EducationSection />
+    <TeachingSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+</BaseLayout>

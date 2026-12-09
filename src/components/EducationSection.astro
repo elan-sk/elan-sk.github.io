@@ -1,0 +1,136 @@
+---
+import { courses, degrees, platziCourses } from '../data/education';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="section section--tinted" id="estudios" aria-labelledby="estudios-title">
+  <div class="container">
+    <SectionHeading eyebrow="Estudios" title="Formación" id="estudios-title" />
+    <div class="education__grid">
+      <div class="education__column" data-reveal>
+        <h3 class="education__heading">Formación académica</h3>
+        <ol role="list" class="education__list">
+          {degrees.map((item) => (
+            <li class="education__item">
+              <span class="education__year">{item.year}</span>
+              <div>
+                <p class="education__title">{item.title}</p>
+                <p class="education__institution">{item.institution}</p>
+                {item.distinction && <p class="education__distinction">{item.distinction}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="education__column" data-reveal>
+        <h3 class="education__heading">Cursos y certificaciones</h3>
+        <ul role="list" class="education__list">
+          {courses.map((item) => (
+            <li class="education__item">
+              <span class="education__year">{item.year}</span>
+              <div>
+                <p class="education__title">{item.title}</p>
+                <p class="education__institution">
+                  {item.institution}
+                  {item.note && <span class="education__note"> · {item.note}</span>}
+                </p>
+                {item.distinction && <p class="education__distinction">{item.distinction}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="education__extra">
+          <strong>{platziCourses.institution}:</strong> {platziCourses.titles.join(' · ')}, entre otros.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .education__grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .education__column {
+    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+  }
+
+  .education__heading {
+    margin-bottom: 1.25rem;
+    font-size: 1.375rem;
+  }
+
+  .education__list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .education__item {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0.875rem;
+    align-items: start;
+  }
+
+  .education__year {
+    padding: 0.25rem 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-orange-soft);
+    color: var(--color-orange-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .education__title {
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .education__institution {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  .education__extra {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  .education__extra strong {
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 1024px) {
+    .education__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .education__distinction {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.375rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: var(--color-orange-soft);
+    color: var(--color-orange-ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .education__distinction::before {
+    content: '★';
+    color: var(--color-orange);
+  }
+</style>
