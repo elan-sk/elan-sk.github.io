@@ -112,3 +112,4 @@
 - 2026-12-09 — Encabezado: transparente solo arriba del todo; en cuanto la página se mueve pasa a blanco (el texto del banner se leía mal debajo del encabezado transparente).
 - 2026-12-09 — Tarjetas de proyecto: cursor de manito sobre la imagen; la lupa queda solo dentro de la galería, donde hay zoom.
 - 2026-12-09 — Proyectos antiguos con año junto a la institución: página personal 2021 y bot de signos vitales 2021 (fechas de sus repositorios), EQUIPRES 2013 (práctica en la Cooperativa). Ruta del Saber sin año: falta el dato del usuario.
+- 2026-12-09 — Ruta del Saber: 2020 (un año antes de salir de Prosperidad Social, indicado por el usuario).
