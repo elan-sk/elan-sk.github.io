@@ -39,7 +39,7 @@ const logoSrcset = logoSizes.map((image, index) => `${image.src} ${index + 1}x`)
     top: 0;
     z-index: 50;
     height: var(--header-height);
-    background: var(--color-surface);
+    background: var(--color-bg-deep);
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s, box-shadow 0.3s, translate 0.35s var(--ease-out), background-color 0.35s;
   }
@@ -216,7 +216,7 @@ const logoSrcset = logoSizes.map((image, index) => `${image.src} ${index + 1}x`)
       inset: var(--header-height) 0 auto 0;
       height: calc(100dvh - var(--header-height));
       padding: 1.5rem 1.25rem;
-      background: var(--color-surface);
+      background: var(--color-bg-deep);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-0.75rem);
