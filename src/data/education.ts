@@ -17,9 +17,9 @@ export const courses: EducationItem[] = [
   { title: 'Curso de Tailwind desde Cero', institution: 'midudev', year: '2025' },
   { title: 'GSAP desde Cero', institution: 'midudev', year: '2025' },
   { title: 'Introducción al Desarrollo Backend', institution: 'Platzi', year: '2025' },
+  { title: 'Bootcamp de React', institution: 'Globant University · Río Software', year: '2024' },
   { title: 'Scrum Fundamentals Certified', institution: 'SCRUMstudy', year: '2022' },
   { title: 'Desarrollo de Software Frontend', institution: 'Río Software · Escuela de Robótica del Chocó', year: '2022', note: '100 horas', distinction: 'Mención de honor' },
-  { title: 'Curso de React', institution: 'Globant', year: '2019' },
 ];
 
 export const platziCourses = {
