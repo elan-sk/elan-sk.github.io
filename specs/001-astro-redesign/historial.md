@@ -117,3 +117,4 @@
 - 2026-12-09 — Encabezado y menú del celular en un crema algo más oscuro que el fondo (--color-bg-deep #f2ebe2), en lugar de blanco.
 - 2026-12-09 — Pedido del usuario: imán también hacia arriba. Al subir, si el scroll se detiene con un poco más de la mitad del banner del inicio a la vista (55 %), la página se desliza sola al tope. El imán del final y el de arriba comparten src/scripts/edge-snap.ts (antes end-snap.ts).
 - 2026-12-09 — Encabezado: sigue transparente hasta que el scroll avanza 1,5 veces su altura (antes cambiaba al moverse 8 px).
+- 2026-12-09 — Imán hacia arriba: actúa con la cuarta parte de abajo del banner a la vista (antes, con un poco más de la mitad).
