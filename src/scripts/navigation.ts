@@ -27,6 +27,7 @@ if (toggle && menu) {
 }
 
 let lastScrollY = window.scrollY;
+const hero = document.getElementById('inicio');
 
 const updateHeaderState = () => {
   if (!header) return;
@@ -34,6 +35,8 @@ const updateHeaderState = () => {
   const delta = scrollY - lastScrollY;
   header.dataset.scrolled = String(scrollY > 8);
   const menuOpen = toggle?.getAttribute('aria-expanded') === 'true';
+  const overHero = hero !== null && hero.getBoundingClientRect().bottom > header.offsetHeight;
+  header.dataset.overHero = String(overHero && !menuOpen);
   const focusInside = header.contains(document.activeElement);
   if (scrollY <= header.offsetHeight || menuOpen || focusInside) header.dataset.hidden = 'false';
   else if (delta > 4) header.dataset.hidden = 'true';
@@ -42,6 +45,11 @@ const updateHeaderState = () => {
 };
 updateHeaderState();
 window.addEventListener('scroll', updateHeaderState, { passive: true });
+window.addEventListener('resize', updateHeaderState);
+toggle?.addEventListener('click', updateHeaderState);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') updateHeaderState();
+});
 header?.addEventListener('focusin', () => {
   header.dataset.hidden = 'false';
 });

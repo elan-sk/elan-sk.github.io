@@ -52,7 +52,8 @@ import Icon from './Icon.astro';
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    padding-block: clamp(3rem, 2rem + 5vw, 6rem) clamp(4.5rem, 3rem + 5vw, 7rem);
+    margin-top: calc(-1 * var(--header-height));
+    padding-block: calc(var(--header-height) + clamp(3rem, 2rem + 5vw, 6rem)) clamp(4.5rem, 3rem + 5vw, 7rem);
     background:
       radial-gradient(120% 90% at 100% 0%, #f7c27d 0%, transparent 55%),
       linear-gradient(160deg, var(--color-orange) 0%, #f0963a 100%);

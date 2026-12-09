@@ -108,3 +108,4 @@
 - 2026-12-09 — Tipos de tarea en formato lista: nombre y enseguida para qué se usa.
 - 2026-12-09 — Galería: los textos admiten negritas con **…**; nombres de los tipos de tarea en negrita.
 - 2026-12-09 — Galería no circular (pedido del usuario): en la primera imagen «anterior» queda desactivada y en la última «siguiente»; teclado y deslizar no dan la vuelta.
+- 2026-12-09 — Pedido del usuario: el encabezado es transparente mientras está sobre el banner naranja del inicio (texto oscuro y subrayado oscuro para contrastar con el naranja) y vuelve al fondo claro sólido con los colores actuales al pasarlo. El banner sube detrás del encabezado sin mover su contenido. Con el menú del celular abierto, siempre sólido.
