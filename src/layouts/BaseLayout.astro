@@ -1,0 +1,41 @@
+---
+import { Font, getImage } from 'astro:assets';
+import heroImage from '../assets/profile/hero.png';
+import { profile } from '../data/profile';
+import '../styles/global.css';
+
+const ogImage = await getImage({ src: heroImage, width: 1200, format: 'jpeg' });
+const ogImageUrl = new URL(ogImage.src, profile.siteUrl).href;
+const canonical = new URL(Astro.url.pathname, profile.siteUrl).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.seoTitle}</title>
+    <meta name="description" content={profile.seoDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#f2a444" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={profile.seoTitle} />
+    <meta property="og:description" content={profile.seoDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      import '../scripts/navigation';
+      import '../scripts/reveal';
+    </script>
+  </body>
+</html>

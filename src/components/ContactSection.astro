@@ -1,0 +1,134 @@
+---
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+
+const channels = [
+  { label: 'LinkedIn', href: profile.linkedin, icon: 'linkedin' as const },
+  { label: 'GitHub', href: profile.github, icon: 'github' as const },
+];
+---
+
+<section class="contact" id="contacto" aria-labelledby="contacto-title">
+  <div class="container contact__inner">
+    <p class="contact__eyebrow" data-reveal>Contacto</p>
+    <h2 class="contact__title" id="contacto-title" data-reveal>¿Creamos algo juntos?</h2>
+    <p class="contact__text" data-reveal>Estoy abierto a nuevas oportunidades como desarrollador web. Escríbeme y conversemos.</p>
+    <a class="contact__email" href={`mailto:${profile.email}`} data-reveal>
+      <Icon name="mail" />
+      <span>{profile.email}</span>
+    </a>
+    <ul role="list" class="contact__channels" data-reveal>
+      {channels.map((channel) => (
+        <li>
+          <a class="contact__channel" href={channel.href} target="_blank" rel="noopener noreferrer">
+            <Icon name={channel.icon} />
+            {channel.label}
+            <span class="sr-only">(se abre en una pestaña nueva)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-section);
+    background:
+      radial-gradient(60% 80% at 85% 10%, rgb(242 164 68 / 0.22), transparent 70%),
+      radial-gradient(50% 70% at 5% 100%, rgb(191 38 4 / 0.28), transparent 70%),
+      var(--color-ink);
+    color: #fff;
+    text-align: center;
+  }
+
+  .contact__inner {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  .contact__eyebrow {
+    color: var(--color-orange);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .contact__title {
+    font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4.25rem);
+  }
+
+  .contact__text {
+    max-width: 34rem;
+    color: #d9d2ca;
+    font-size: 1.125rem;
+  }
+
+  .contact__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 1rem 1.75rem;
+    border-radius: 999px;
+    background: var(--color-orange);
+    color: var(--color-ink);
+    font-size: clamp(1.0625rem, 1rem + 0.6vw, 1.375rem);
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out), translate 0.35s var(--ease-out), box-shadow 0.35s, background-color 0.3s;
+  }
+
+  .contact__email:hover {
+    background: #f7b867;
+    box-shadow: 0 14px 32px -12px rgb(242 164 68 / 0.8);
+    translate: 0 -3px;
+  }
+
+  .contact__email :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+  }
+
+  .contact__channels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .contact__channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.35s var(--ease-out);
+  }
+
+  .contact__channel:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .contact__channel :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .contact :global(:focus-visible) {
+    outline-color: var(--color-orange);
+  }
+</style>

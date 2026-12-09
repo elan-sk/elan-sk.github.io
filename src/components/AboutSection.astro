@@ -1,0 +1,80 @@
+---
+import { profile } from '../data/profile';
+import { stackGroups } from '../data/technologies';
+import SectionHeading from './SectionHeading.astro';
+import TechTag from './TechTag.astro';
+---
+
+<section class="section about" id="perfil" aria-labelledby="perfil-title">
+  <div class="container about__grid">
+    <div>
+      <SectionHeading eyebrow="Perfil" title="Construyo para la web de punta a punta" id="perfil-title" />
+      <div class="about__summary" data-reveal>
+        {profile.summary.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <div class="about__stack">
+      {stackGroups.map((group) => (
+        <div class="about__group" data-reveal>
+          <h3 class="about__group-title">{group.title}</h3>
+          <ul role="list" class="about__tags">
+            {group.items.map((id, index) => <TechTag id={id} index={index} />)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .about__summary {
+    display: grid;
+    gap: 1rem;
+    max-width: 38rem;
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+  }
+
+  .about__summary p:first-child {
+    color: var(--color-ink);
+    font-size: 1.1875rem;
+  }
+
+  .about__stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .about__group {
+    padding: 1.25rem 1.375rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .about__group-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .about__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .about__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+</style>

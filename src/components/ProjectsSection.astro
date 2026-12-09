@@ -1,0 +1,63 @@
+---
+import { legacyProjects, projects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="section" id="proyectos" aria-labelledby="proyectos-title">
+  <div class="container">
+    <SectionHeading eyebrow="Portafolio" title="Proyectos destacados" id="proyectos-title" description="Productos propios, sitios para clientes de Depura Creatividad y herramientas que uso a diario." />
+    <ul role="list" class="projects__grid">
+      {projects.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
+
+    <div class="projects__legacy">
+      <h3 class="projects__legacy-title" data-reveal>Anteriores</h3>
+      <ul role="list" class="projects__legacy-grid">
+        {legacyProjects.map((project) => (
+          <li>
+            <ProjectCard project={project} variant="compact" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects__grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .projects__legacy {
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .projects__legacy-title {
+    margin-bottom: 1.25rem;
+    font-size: 1.625rem;
+  }
+
+  .projects__legacy-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .projects__grid,
+    .projects__legacy-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .projects__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
