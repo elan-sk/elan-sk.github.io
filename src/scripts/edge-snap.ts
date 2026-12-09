@@ -3,7 +3,7 @@ const contactSection = document.getElementById('contacto');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const SETTLE_MS = 140;
 const BOTTOM_TRIGGER_RATIO = 0.6;
-const TOP_TRIGGER_RATIO = 0.45;
+const TOP_TRIGGER_RATIO = 0.75;
 
 let lastSettledY = window.scrollY;
 let snapping = false;
