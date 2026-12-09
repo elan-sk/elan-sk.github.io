@@ -288,6 +288,7 @@ export const legacyProjects: Project[] = [
     id: 'ruta-del-saber',
     title: 'Ruta del Saber',
     context: 'Prosperidad Social',
+    year: '2020',
     description: 'Juego de preguntas y respuestas para capacitar a los equipos de trabajo.',
     technologies: ['visualbasic'],
     screenshot: 'ruta-del-saber.png',
