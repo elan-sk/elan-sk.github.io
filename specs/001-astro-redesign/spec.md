@@ -1,6 +1,6 @@
 # Especificación 001 — Rediseño de la página personal con Astro
 
-Estado: aprobada
+Estado: aprobada (cambio de alcance del 2026-12-08 aprobado)
 
 | | |
 |---|---|
@@ -28,13 +28,13 @@ La página es de 2021-22 y la hoja de vida la enlaza. Tiene que respaldar la bú
 
 ## Requisitos funcionales (EARS)
 Contenido
-- RF-1: EL SISTEMA muestra, de arriba hacia abajo: cabecera con menú, Inicio, Sobre mí / Stack, Experiencia, Portafolio (recientes + «Anteriores»), Estudios, Docencia, Contacto y pie.
+- RF-1: EL SISTEMA muestra, de arriba hacia abajo: cabecera con menú, Inicio, Sobre mí / Stack, Portafolio (recientes + «Anteriores»), Experiencia, Estudios, Docencia, Contacto y pie.
 - RF-2: EL SISTEMA muestra en Inicio el nombre «Elan Francisco Perea Asprilla», el rol «Desarrollador web full stack», la ubicación «Quibdó, Colombia · trabajo remoto», la foto actual y un botón «Contactar» que lleva a Contacto.
 - RF-3: EL SISTEMA muestra el stack agrupado (frontend, backend y datos, CMS, escritorio, herramientas e IA) con las tecnologías del perfil: Next.js, React, TypeScript, Astro, Tailwind CSS, Fastify, Prisma, MySQL/MariaDB, PostgreSQL, Drupal, WordPress, Tauri, Docker y desarrollo asistido por IA (Claude, agentes).
 - RF-4: EL SISTEMA muestra la experiencia como línea de tiempo, de la más reciente a la más antigua, con empresa, cargo, fechas según los certificados y 1 o 2 líneas de logros: Depura Creatividad (nov 2021 – actual), Nova Transmedia (jun–jul 2023), Prosperidad Social (ene 2017 – nov 2021), Serviola / Logytech Mobile (ene 2014 – ene 2015), Universidad Cooperativa, práctica (mar–jul 2013), y Variedades Imperio A&A (ene 2011 – feb 2013).
-- RF-5: EL SISTEMA muestra en Portafolio, como tarjetas con imagen, título, contexto (propio / Depura / proyecto social), descripción corta, etiquetas de stack y enlace cuando lo hay: ProjectManagerSK, Impulso-SK (en desarrollo), PrecioJusto, multisitio Drupal Palmaco · Palmarote · ESC, Cafexport y LocalPartners, roboticachoco.co, Negro 70 (Astro), Core Tailwind CSS + calculadora clamp, Lens-SK y la biblioteca de componentes e implementación de IA en Depura.
-- RF-6: SI un proyecto es de código privado, ENTONCES EL SISTEMA muestra la etiqueta «Código privado · demo a solicitud» y ningún enlace al repositorio.
-- RF-7: SI un proyecto no tiene sitio público ni app que se pueda levantar (Cafexport, LocalPartners, biblioteca de componentes), ENTONCES EL SISTEMA muestra la tarjeta sin botón «Ver sitio» ni captura, con un fondo de marca en lugar de la imagen.
+- RF-5: EL SISTEMA muestra en Portafolio, como tarjetas con imagen, título, contexto (propio / Depura / proyecto social), descripción corta, etiquetas de stack y enlace cuando lo hay: ProjectManagerSK, Impulso-SK (en desarrollo), PrecioJusto, multisitio Drupal Palmaco · Palmarote · ESC, Cafexport y LocalPartners, roboticachoco.co, Negro 70 (Astro), Core Tailwind CSS, Lens-SK y la biblioteca de componentes e implementación de IA en Depura.
+- RF-6: SI un proyecto es de código privado, ENTONCES EL SISTEMA muestra la etiqueta «Código privado» con candado y ningún enlace al repositorio. (modificado 2026-12-08)
+- ~~RF-7: SI un proyecto no tiene sitio público ni app que se pueda levantar (Cafexport, LocalPartners, biblioteca de componentes), ENTONCES EL SISTEMA muestra la tarjeta sin botón «Ver sitio» ni captura, con un fondo de marca en lugar de la imagen.~~ (retirado 2026-12-08: todos los proyectos llevan captura y los publicados, enlace; ver RF-26)
 - RF-8: EL SISTEMA muestra los 4 proyectos viejos (Página Río Software, Bot de signos vitales, Ruta del Saber y EQUIPRES) en un bloque compacto «Anteriores», debajo de las tarjetas recientes, con sus enlaces actuales.
 - RF-9: EL SISTEMA muestra los estudios solo como lista de texto (título, institución y año), sin imágenes ni documentos: Especialización en Ingeniería de Software, Universidad Autónoma de Manizales (2021); Ingeniería de Sistemas, Universidad Cooperativa de Colombia (2014); Técnico en mantenimiento y reparación de equipos de cómputo, SENA (2012); Bachiller técnico con profundización en informática, Instituto Integrado Carrasquilla Industrial (2009).
 - RF-22: EL SISTEMA muestra, junto a los estudios, la lista de cursos y certificaciones, también solo en texto: Curso de Tailwind desde Cero, midudev (2025); GSAP desde Cero, midudev (2025); Introducción al Desarrollo Backend, Platzi (2025); Scrum Fundamentals Certified, SCRUMstudy (2022); Desarrollo de Software Frontend, Río Software – Escuela de Robótica del Chocó, 100 h, con mención de honor (2022); Curso de React, Globant (2019); y una línea agrupada de cursos de Platzi (Git y GitHub, HTML5 y CSS3, CSS Grid, diseño responsive, programación básica, estado en React, patrones de render y composición, máquinas de estado en React y npm).
@@ -56,6 +56,18 @@ Edición y publicación
 - RF-19: EL SISTEMA toma textos, experiencia, proyectos, estudios, docencia, stack y contacto de archivos de datos separados del diseño, y cada sección es un componente aparte.
 - RF-20: EL SISTEMA conserva las páginas /WPG, /QuizColfondos, /RETO1JS-RS y /PDFestudios en las mismas direcciones y sin cambios.
 - RF-21: CUANDO se une la rama a master, EL SISTEMA se compila y publica solo en https://elan-sk.github.io/ con GitHub Actions.
+
+- RF-25: EL SISTEMA muestra en Portafolio, después de ProjectManagerSK, las tarjetas «Sitio Racafé» (Depura Creatividad; Django, Wagtail, PostgreSQL, Tailwind CSS y Vite; sitio bilingüe con CMS) y «Crecer · landing de Racafé» (Depura Creatividad; Next.js, React, Prisma, MySQL, Tailwind CSS y GSAP; CMS propio por bloques «LaPanga»), con captura tomada de sus sitios de pruebas y sin enlace mientras su dirección sea temporal.
+- RF-26: SI un proyecto tiene una dirección pública definitiva, ENTONCES EL SISTEMA muestra en su tarjeta un botón «Ver página» (o «Ver código» / «Ver video» según el destino) que abre en una pestaña nueva. Con dirección definitiva: Palmaco, Palmarote y ESC; roboticachoco.co; en «Anteriores», los repositorios y videos que tenía el sitio original. También Negro 70 (negro70.depura-creatividad.com). Racafé, Crecer, Cafexport y LocalPartners llevan su sitio de pruebas, con un rótulo corto que dice que es de prueba («Sitio de prueba», «Cafexport · prueba»). La biblioteca de Depura lleva «Ver blog público» (su parte pública), aunque su código es privado. Sin botón: los demás privados y Lens-SK.
+- RF-27: CUANDO se hace clic (o Enter con el teclado) en la imagen de una tarjeta de la grilla principal, EL SISTEMA abre una ventana con un carrusel de 3 a 6 capturas del proyecto (ProjectManagerSK, hasta 9); cada captura lleva un título corto y un texto de 1 a 3 líneas que explica una función o cualidad real del proyecto, comprobada en su código o en el sitio.
+- RF-28: EL SISTEMA destaca en el carrusel, como mínimo: ProjectManagerSK — cronograma, tablero, chat con IA, avisos por WhatsApp, conexión con agentes de IA y gestor de contraseñas; Impulso-SK — punto de venta, buscador, catálogo e inventario por lotes (la facturación electrónica todavía no está construida y no se muestra); Core Tailwind — reutilización de temas a partir de variables estandarizadas, organización y estandarización del diseño, con las guías de estilos de Racafé y Cafexport (la calculadora clamp() se retira por ser secundaria); y en el resto, las funciones que salgan de revisar cada proyecto.
+- RF-29: MIENTRAS la ventana del carrusel está abierta, EL SISTEMA permite pasar de captura con flechas en pantalla, con las flechas del teclado y deslizando con el dedo; muestra la posición («2 / 5») y puntos; se cierra con ×, con Escape o tocando fuera; mantiene el foco dentro de la ventana y lo devuelve a la tarjeta al cerrar.
+- RF-30: MIENTRAS el ancho sea de 1024 px o más, EL SISTEMA muestra en la ventana la captura grande a la izquierda y el texto a la derecha; con menos de 1024 px, la ventana ocupa toda la pantalla, con la captura arriba y el texto debajo.
+- RF-31: CUANDO se hace clic en la imagen de una tarjeta de «Anteriores», EL SISTEMA muestra solo esa imagen en grande, en la misma ventana y sin carrusel.
+- RF-32: EL SISTEMA presenta el perfil como «Desarrollador full stack · AI Engineer» en la etiqueta de Inicio, el título del sitio y la descripción para buscadores, y agrega en Sobre mí un bloque «IA aplicada» con lo hecho: desarrollo guiado por especificaciones con agentes, decenas de skills propias, servidores MCP, chat y conexión de agentes en ProjectManagerSK, conexión IA con un CMS (sin nombrar al cliente), Lens-SK y la implementación del desarrollo asistido por IA en Depura.
+- RF-33: EL SISTEMA muestra Wagtail en el grupo «CMS» y Django en «Backend y datos» del stack, con su ícono y color oficial.
+- RF-34: EL SISTEMA muestra el logo de la cabecera nítido, sin bordes dentados, en pantallas de densidad 1, 2 y 3.
+- RF-35: Fuera del sitio: se redacta la hoja de vida (`cv.md`) con el mismo enfoque «Full stack · AI Engineer», con los datos ya acordados en la entrevista de búsqueda de empleo.
 
 ## Requisitos no funcionales
 - Página estática sin JavaScript de terceros en el navegador; el JS propio se limita al menú, al resaltado del menú y a las animaciones.
@@ -96,6 +108,15 @@ Edición y publicación
 - Etiquetas de proyectos → una por tecnología, con ícono y color de marca sutil, iguales en todo el sitio (RF-24).
 - Estudios → solo lista de texto; diplomas fuera del sitio; se agregan los cursos actuales.
 - Móvil → ☰ + 1 columna; tablet 2; escritorio 3.
+
+## Cambios
+- 2026-12-09 — RF-27: la galería de ProjectManagerSK admite hasta 9 capturas (pedido del usuario: definición, vista de una tarea y pruebas y aceptación).
+- 2026-12-08 — Nuevos RF-25 a RF-35; RF-6 modificado; RF-7 retirado. Pedido del usuario: enlaces en proyectos publicados, galería con explicación de funciones, Racafé y Crecer, énfasis en AI Engineer (página y hoja de vida), etiqueta privada más corta y logo nítido. Decisiones: solo direcciones definitivas llevan botón; carrusel en recientes y ampliación simple en «Anteriores»; texto al lado en escritorio y debajo en celular; la hoja de vida va en esta misma tarea.
+- 2026-12-08 — RF-28: Impulso-SK sin facturación (no está construida). RF-27: la biblioteca de Depura abre una sola imagen (el resto de sus páginas pide iniciar sesión). Ajustes de la implementación, informados al usuario al cerrar.
+- 2026-12-08 — RF-26: enlace a Negro 70 y a los sitios de prueba de Racafé, Crecer, Cafexport y LocalPartners, con rótulo de prueba (pedido del usuario).
+- 2026-12-08 — RF-1: Portafolio pasa antes de Experiencia, también en el menú (recomendación aprobada por el usuario: los proyectos son la mejor carta de presentación).
+- 2026-12-08 — RF-26 y RF-28: Core Tailwind sin calculadora (enlace y captura); la galería muestra guías de estilos de Racafé, Cafexport e Impulso-SK (pedido del usuario).
+- 2026-12-08 — Biblioteca de Depura: segunda tarjeta, proyecto hermano de ProjectManagerSK, etiqueta «Código privado», enlace a su blog público y galería de 6 capturas (documentos, componentes, ficha, código, instructivo y MCP); retirada la excepción de una sola imagen en RF-27 (pedido del usuario).
 
 ## Dudas abiertas
 Ninguna de la página. Aparte: las versiones de 2021-22 de los diplomas con la cédula visible siguen en el historial público del repositorio (antes del commit «borrado de cedula»); limpiarlas requiere reescribir el historial y se decide por separado.

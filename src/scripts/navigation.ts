@@ -26,11 +26,25 @@ if (toggle && menu) {
   mobileQuery.addEventListener('change', () => setMenuOpen(false));
 }
 
+let lastScrollY = window.scrollY;
+
 const updateHeaderState = () => {
-  if (header) header.dataset.scrolled = String(window.scrollY > 8);
+  if (!header) return;
+  const scrollY = window.scrollY;
+  const delta = scrollY - lastScrollY;
+  header.dataset.scrolled = String(scrollY > 8);
+  const menuOpen = toggle?.getAttribute('aria-expanded') === 'true';
+  const focusInside = header.contains(document.activeElement);
+  if (scrollY <= header.offsetHeight || menuOpen || focusInside) header.dataset.hidden = 'false';
+  else if (delta > 4) header.dataset.hidden = 'true';
+  else if (delta < -4) header.dataset.hidden = 'false';
+  if (Math.abs(delta) > 4) lastScrollY = scrollY;
 };
 updateHeaderState();
 window.addEventListener('scroll', updateHeaderState, { passive: true });
+header?.addEventListener('focusin', () => {
+  header.dataset.hidden = 'false';
+});
 
 const sections = links
   .map((link) => document.getElementById(link.hash.slice(1)))

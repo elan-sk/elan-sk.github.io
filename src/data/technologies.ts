@@ -2,13 +2,14 @@ import {
   siNextdotjs, siReact, siTypescript, siJavascript, siAstro, siTailwindcss, siCss, siHtml5,
   siVite, siFastify, siNodedotjs, siPrisma, siMysql, siMariadb, siPostgresql, siSqlite,
   siDrupal, siWordpress, siPhp, siTauri, siDocker, siClaude, siGit, siPython, siTelegram,
-  siZod, siGsap,
+  siZod, siGsap, siWagtail, siDjango,
 } from 'simple-icons';
 
 export interface Technology {
   name: string;
   color: string;
   path?: string;
+  monogram?: string;
 }
 
 const fromIcon = (icon: { title: string; hex: string; path: string }): Technology => ({
@@ -45,15 +46,17 @@ export const technologies = {
   telegram: fromIcon(siTelegram),
   zod: fromIcon(siZod),
   gsap: fromIcon(siGsap),
-  visualbasic: { name: 'Visual Basic', color: '#68217A' },
+  wagtail: fromIcon(siWagtail),
+  django: fromIcon(siDjango),
+  visualbasic: { name: 'Visual Basic', color: '#68217A', monogram: 'VB' },
 } satisfies Record<string, Technology>;
 
 export type TechnologyId = keyof typeof technologies;
 
 export const stackGroups: { title: string; items: TechnologyId[] }[] = [
   { title: 'Frontend', items: ['react', 'nextjs', 'astro', 'typescript', 'javascript', 'tailwind', 'html', 'css', 'gsap'] },
-  { title: 'Backend y datos', items: ['node', 'fastify', 'prisma', 'mysql', 'mariadb', 'postgresql', 'sqlite', 'php'] },
-  { title: 'CMS', items: ['wordpress', 'drupal'] },
+  { title: 'Backend y datos', items: ['node', 'fastify', 'django', 'prisma', 'mysql', 'mariadb', 'postgresql', 'sqlite', 'php'] },
+  { title: 'CMS', items: ['wordpress', 'drupal', 'wagtail'] },
   { title: 'Escritorio', items: ['tauri'] },
   { title: 'Herramientas e IA', items: ['docker', 'git', 'vite', 'claude'] },
 ];

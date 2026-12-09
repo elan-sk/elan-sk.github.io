@@ -3,10 +3,11 @@ export interface EducationItem {
   institution: string;
   year: string;
   note?: string;
+  distinction?: string;
 }
 
 export const degrees: EducationItem[] = [
-  { title: 'Especialista en Ingeniería de Software', institution: 'Universidad Autónoma de Manizales', year: '2021' },
+  { title: 'Especialista en Ingeniería de Software', institution: 'Universidad Autónoma de Manizales', year: '2021', distinction: 'Promedio 4,56 / 5,0' },
   { title: 'Ingeniero de Sistemas', institution: 'Universidad Cooperativa de Colombia', year: '2014' },
   { title: 'Técnico en mantenimiento y reparación de equipos de cómputo', institution: 'SENA', year: '2012' },
   { title: 'Bachiller técnico con profundización en informática', institution: 'Instituto Integrado Carrasquilla Industrial', year: '2009' },
@@ -17,7 +18,7 @@ export const courses: EducationItem[] = [
   { title: 'GSAP desde Cero', institution: 'midudev', year: '2025' },
   { title: 'Introducción al Desarrollo Backend', institution: 'Platzi', year: '2025' },
   { title: 'Scrum Fundamentals Certified', institution: 'SCRUMstudy', year: '2022' },
-  { title: 'Desarrollo de Software Frontend', institution: 'Río Software · Escuela de Robótica del Chocó', year: '2022', note: '100 horas · mención de honor' },
+  { title: 'Desarrollo de Software Frontend', institution: 'Río Software · Escuela de Robótica del Chocó', year: '2022', note: '100 horas', distinction: 'Mención de honor' },
   { title: 'Curso de React', institution: 'Globant', year: '2019' },
 ];
 

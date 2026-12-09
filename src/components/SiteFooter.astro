@@ -1,40 +1,94 @@
 ---
 import { Image } from 'astro:assets';
-import logoFull from '../assets/brand/logo-full.svg';
+import logoFull from '../assets/brand/logo-full-dark.svg';
 import { profile } from '../data/profile';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <Image src={logoFull} alt="Elan-SK Soft" width={180} height={70} class="site-footer__logo" />
-    <p class="site-footer__text">© {year} {profile.fullName} · Hecho con Astro</p>
+  <div class="container site-footer__inner" data-reveal>
+    <Image src={logoFull} alt="Elan-SK Soft" width={300} height={117} class="site-footer__logo" />
+    <span class="site-footer__rule" aria-hidden="true"></span>
+    <p class="site-footer__text">© {year} {profile.fullName} · Todos los derechos reservados</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    padding-block: 2rem;
-    background: var(--color-bg);
-    border-top: 1px solid var(--color-line);
+    padding-block: 1.5rem 2.5rem;
+    background:
+      radial-gradient(55vw 36rem at 8% 0%, rgb(191 38 4 / 0.3), transparent 70%),
+      var(--color-ink);
   }
 
   .site-footer__inner {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    gap: 1.5rem;
+    text-align: center;
   }
 
   .site-footer__logo {
-    width: 11.25rem;
+    width: min(18.75rem, 80vw);
     height: auto;
   }
 
   .site-footer__text {
-    color: var(--color-muted);
+    color: rgb(255 255 255 / 0.7);
     font-size: 0.875rem;
+  }
+
+  .site-footer__rule {
+    width: min(12rem, 40vw);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(242 164 68 / 0.7), transparent);
+  }
+
+  :global(.js) .site-footer__inner[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(.js) [data-reveal] .site-footer__logo {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(2rem) scale(0.94);
+    transition:
+      opacity 1.2s var(--ease-out),
+      filter 1.4s var(--ease-out),
+      transform 1.4s var(--ease-out);
+  }
+
+  :global(.js) [data-reveal] .site-footer__rule {
+    transform: scaleX(0);
+    transition: transform 1.2s var(--ease-out) 0.5s;
+  }
+
+  :global(.js) [data-reveal] .site-footer__text {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+      opacity 1s var(--ease-out) 0.9s,
+      transform 1s var(--ease-out) 0.9s;
+  }
+
+  :global(.js) .is-visible .site-footer__logo,
+  :global(.js) .is-visible .site-footer__rule,
+  :global(.js) .is-visible .site-footer__text {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) [data-reveal] .site-footer__logo,
+    :global(.js) [data-reveal] .site-footer__rule,
+    :global(.js) [data-reveal] .site-footer__text {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
   }
 </style>

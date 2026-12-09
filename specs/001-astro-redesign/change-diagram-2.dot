@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.7; fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fontcolor="#212121", penwidth=1.2];
+  edge [color="#424242", fontname="Helvetica", fontsize=9];
+  subgraph cluster_data { label="Datos (src/data)"; fontsize=12; color="#9E9E9E";
+    projects [label="projects.ts\n+ Racafé y Crecer · enlace definitivo\n+ galería: capturas con título y texto\n«Código privado»", fillcolor="#FFE0B2", color="#EF6C00"];
+    profile [label="profile.ts\nrol «Full stack · AI Engineer»\n+ bloque «IA aplicada»", fillcolor="#FFE0B2", color="#EF6C00"];
+    techs [label="technologies.ts\n+ Wagtail (CMS) · Django (Backend)", fillcolor="#FFE0B2", color="#EF6C00"];
+    shots [label="src/assets/projects/<proyecto>/\ncapturas de la galería", fillcolor="#C8E6C9", color="#2E7D32"];
+  }
+  subgraph cluster_ui { label="Página"; fontsize=12; color="#9E9E9E";
+    card [label="ProjectCard\nimagen = botón que abre la galería\n+ botón «Ver página»", fillcolor="#FFE0B2", color="#EF6C00"];
+    about [label="AboutSection\n+ bloque «IA aplicada»", fillcolor="#FFE0B2", color="#EF6C00"];
+    hero [label="HeroSection\netiqueta AI Engineer", fillcolor="#FFE0B2", color="#EF6C00"];
+    header [label="SiteHeader\nlogo en PNG 1x · 2x · 3x", fillcolor="#FFE0B2", color="#EF6C00"];
+    dialog [label="ProjectGallery\nventana con carrusel\n(captura + texto, 2 / 5)", fillcolor="#C8E6C9", color="#2E7D32"];
+    gscript [label="scripts/gallery.ts\nabrir · cerrar · flechas\nteclado · deslizar", fillcolor="#C8E6C9", color="#2E7D32"];
+    other [label="Resto de secciones\nmenú · animaciones · contacto", fillcolor="#E0E0E0", color="#757575"];
+  }
+  subgraph cluster_out { label="Fuera del sitio"; fontsize=12; color="#9E9E9E";
+    verify [label="verify-build.mjs\n16 tarjetas · enlaces permitidos\ngalerías de 3 a 6", fillcolor="#FFE0B2", color="#EF6C00"];
+    cv [label="HOJA DE VIDA/cv.md\nenfoque AI Engineer", fillcolor="#C8E6C9", color="#2E7D32"];
+  }
+  projects -> card; shots -> card; techs -> card; profile -> hero; profile -> about;
+  card -> gscript [label="clic en la imagen"]; gscript -> dialog [label="llena y abre"];
+  card -> verify; profile -> cv [label="mismos textos"];
+}

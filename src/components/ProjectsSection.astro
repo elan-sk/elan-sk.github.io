@@ -1,12 +1,13 @@
 ---
 import { legacyProjects, projects } from '../data/projects';
 import ProjectCard from './ProjectCard.astro';
+import ProjectGallery from './ProjectGallery.astro';
 import SectionHeading from './SectionHeading.astro';
 ---
 
-<section class="section" id="proyectos" aria-labelledby="proyectos-title">
+<section class="section section--tinted" id="proyectos" aria-labelledby="proyectos-title">
   <div class="container">
-    <SectionHeading eyebrow="Portafolio" title="Proyectos destacados" id="proyectos-title" description="Productos propios, sitios para clientes de Depura Creatividad y herramientas que uso a diario." />
+    <SectionHeading eyebrow="Portafolio" title="Proyectos destacados" id="proyectos-title" description="Productos propios, sitios para clientes de Depura Creatividad y herramientas que usa a diario." />
     <ul role="list" class="projects__grid">
       {projects.map((project) => (
         <li>
@@ -16,7 +17,7 @@ import SectionHeading from './SectionHeading.astro';
     </ul>
 
     <div class="projects__legacy">
-      <h3 class="projects__legacy-title" data-reveal>Anteriores</h3>
+      <h3 class="projects__legacy-title" data-reveal>Proyectos antiguos</h3>
       <ul role="list" class="projects__legacy-grid">
         {legacyProjects.map((project) => (
           <li>
@@ -26,6 +27,7 @@ import SectionHeading from './SectionHeading.astro';
       </ul>
     </div>
   </div>
+  <ProjectGallery />
 </section>
 
 <style>
