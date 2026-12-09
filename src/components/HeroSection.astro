@@ -196,6 +196,20 @@ import Icon from './Icon.astro';
     height: 1.125rem;
   }
 
+  @media (max-width: 1023px) {
+    .hero__content {
+      text-align: center;
+    }
+
+    .hero__tagline {
+      margin-inline: auto;
+    }
+
+    .hero__actions {
+      justify-content: center;
+    }
+  }
+
   @media (min-width: 768px) {
     .hero__media {
       width: 22.5rem;
