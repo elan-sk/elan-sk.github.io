@@ -119,3 +119,4 @@
 - 2026-12-09 — Encabezado: sigue transparente hasta que el scroll avanza 1,5 veces su altura (antes cambiaba al moverse 8 px).
 - 2026-12-09 — Imán hacia arriba: actúa con la cuarta parte de abajo del banner a la vista (antes, con un poco más de la mitad).
 - 2026-12-09 — Banner del inicio en celular y tableta (menos de 1024 px): texto, etiqueta, ubicación y botones centrados bajo la foto centrada. En escritorio sigue a la izquierda junto a la foto.
+- 2026-12-09 — Texto de «Conectar IA» reescrito más claro, en dos párrafos (pedido del usuario).
