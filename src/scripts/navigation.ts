@@ -35,7 +35,7 @@ const updateHeaderState = () => {
   const delta = scrollY - lastScrollY;
   header.dataset.scrolled = String(scrollY > 8);
   const menuOpen = toggle?.getAttribute('aria-expanded') === 'true';
-  header.dataset.overHero = String(hero !== null && scrollY <= 8 && !menuOpen);
+  header.dataset.overHero = String(hero !== null && scrollY <= header.offsetHeight * 1.5 && !menuOpen);
   const focusInside = header.contains(document.activeElement);
   if (scrollY <= header.offsetHeight || menuOpen || focusInside) header.dataset.hidden = 'false';
   else if (delta > 4) header.dataset.hidden = 'true';
