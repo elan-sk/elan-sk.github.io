@@ -79,7 +79,7 @@ export const projects: Project[] = [
     context: 'Proyecto propio · Linux',
     description: 'Asistente de escritorio con la forma de un perro: se activa por voz, controla el equipo, consulta los sistemas de trabajo y pide permiso antes de cambiar algo.',
     technologies: ['python', 'claude'],
-    screenshot: 'rino/intro.webp',
+    screenshot: 'rino/card.webp',
     screenshotAlt: 'Rino, un perro animado, con un globo de texto',
     personal: true,
     gallery: [
