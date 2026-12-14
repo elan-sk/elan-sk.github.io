@@ -23,7 +23,7 @@ export interface Project {
   technologies: TechnologyId[];
   screenshot: string;
   screenshotAlt: string;
-  privateCode?: boolean;
+  personal?: boolean;
   links?: ProjectLink[];
   gallery?: GallerySlide[];
 }
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     technologies: ['nextjs', 'typescript', 'prisma', 'mariadb', 'docker', 'claude'],
     screenshot: 'project-manager-sk.png',
     screenshotAlt: 'Tablero de tareas de ProjectManagerSK',
-    privateCode: true,
+    personal: true,
     gallery: [
       { image: 'project-manager-sk/07-definicion.png', title: 'Definición y avance', text: 'Cada proyecto parte de su definición: objetivos y requerimientos enlazados a las fases del cronograma, con un avance que se calcula solo a partir de las tareas completadas.' },
       { image: 'project-manager-sk/02-cronograma.png', title: 'Cronograma', text: 'Diagrama de Gantt con fases y dependencias en serie o en paralelo. Muestra la ruta crítica, la holgura de cada tarea y los cuellos de botella, y al mover una tarea recalcula las fechas de las siguientes sin contar fines de semana ni días festivos.' },
@@ -63,7 +63,6 @@ export const projects: Project[] = [
     technologies: ['wordpress', 'php', 'claude'],
     screenshot: 'ai-component-library/01-documentos.jpg',
     screenshotAlt: 'Listado de documentos de la biblioteca de Depura Creatividad',
-    privateCode: true,
     links: [{ label: 'Ver blog público', url: 'https://biblioteca.depura-creatividad.com/', kind: 'page' }],
     gallery: [
       { image: 'ai-component-library/01-documentos.jpg', title: 'La documentación de la empresa', text: 'Componentes, procedimientos, conceptos y referencias en un solo lugar, ordenados por tipo, tecnología y proyecto.' },
@@ -82,7 +81,7 @@ export const projects: Project[] = [
     technologies: ['python', 'claude'],
     screenshot: 'rino/intro.webp',
     screenshotAlt: 'Rino, un perro animado, con un globo de texto',
-    privateCode: true,
+    personal: true,
     gallery: [
       { image: 'rino/intro.webp', animation: '/rino/intro.webp', title: 'Rino', text: 'Un asistente de escritorio con la forma de un perro. Vive sobre las demás ventanas, se llama con un atajo, desde la bandeja del sistema o por voz, y responde hablando y por escrito.\n\nDibujo base: «Boxer Puppy», de Mauricio Sordille (LottieFiles), adaptado a sus colores y animado por piezas.' },
       { image: 'rino/wake.webp', animation: '/rino/wake.webp', title: 'Activación por voz', text: 'Basta decir «Hola Rino», solo o seguido de la orden. El nombre se reconoce en el propio equipo, sin enviar audio a internet, y la escucha se puede pausar en lugares ruidosos.' },
@@ -143,7 +142,7 @@ export const projects: Project[] = [
     technologies: ['react', 'vite', 'tailwind', 'fastify', 'prisma', 'postgresql', 'docker'],
     screenshot: 'impulso-sk.png',
     screenshotAlt: 'Panel de Impulso-SK',
-    privateCode: true,
+    personal: true,
     gallery: [
       { image: 'impulso-sk/01-punto-de-venta.png', title: 'Punto de venta', text: 'Buscador que encuentra productos por nombre, código o lector de barras y los agrega a la venta con atajos de teclado.' },
       { image: 'impulso-sk/02-catalogo.png', title: 'Catálogo', text: 'Productos con precio, código de barras, IVA y existencias, con búsqueda inmediata sobre todo el catálogo.' },
@@ -160,7 +159,7 @@ export const projects: Project[] = [
     technologies: ['tauri', 'react', 'typescript', 'sqlite', 'zod'],
     screenshot: 'precio-justo.png',
     screenshotAlt: 'Pantalla principal de PrecioJusto',
-    privateCode: true,
+    personal: true,
     gallery: [
       { image: 'precio-justo/01-cotizaciones.png', title: 'Cotizaciones', text: 'Cada producto muestra su precio por unidad, el costo de elaboración y la ganancia del lote.' },
       { image: 'precio-justo/02-desglose.png', title: 'Así se calculó', text: 'Asistente por pasos que suma insumos, servicios, nómina e impuestos y explica de dónde sale el precio final.' },
@@ -270,6 +269,7 @@ export const projects: Project[] = [
     technologies: ['javascript', 'react', 'claude'],
     screenshot: 'lens-sk.png',
     screenshotAlt: 'Barra de Lens-SK sobre una página web',
+    personal: true,
     gallery: [
       { image: 'lens-sk.png', title: 'Barra flotante', text: 'Se inyecta en cualquier página en desarrollo y queda a mano sin tapar el contenido.' },
       { image: 'lens-sk/02-seleccion-componente.png', title: 'Selección de componentes', text: 'Al pasar el puntero resalta el elemento y muestra sus clases para copiarlas.' },

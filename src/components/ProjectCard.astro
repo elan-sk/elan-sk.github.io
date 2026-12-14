@@ -49,10 +49,9 @@ const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
     <p class="project-card__context">{project.context}{project.year && ` · ${project.year}`}</p>
     <h3 class="project-card__title" id={titleId}>{project.title}</h3>
     <p class="project-card__description"><RichText text={project.description} /></p>
-    {project.privateCode && (
-      <p class="project-card__private">
-        <Icon name="lock" />
-        Código privado
+    {project.personal && (
+      <p class="project-card__personal">
+        Proyecto personal
       </p>
     )}
     <ul role="list" class="project-card__tags" aria-label="Tecnologías">
@@ -257,7 +256,7 @@ const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
     overflow-wrap: anywhere;
   }
 
-  .project-card__private {
+  .project-card__personal {
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
@@ -268,11 +267,6 @@ const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
     color: #fff;
     font-size: 0.75rem;
     font-weight: 600;
-  }
-
-  .project-card__private :global(svg) {
-    width: 0.8125rem;
-    height: 0.8125rem;
   }
 
   .project-card__tags {
