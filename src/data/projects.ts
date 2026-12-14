@@ -63,6 +63,7 @@ export const projects: Project[] = [
     technologies: ['wordpress', 'php', 'claude'],
     screenshot: 'ai-component-library/01-documentos.jpg',
     screenshotAlt: 'Listado de documentos de la biblioteca de Depura Creatividad',
+    personal: true,
     links: [{ label: 'Ver blog público', url: 'https://biblioteca.depura-creatividad.com/', kind: 'page' }],
     gallery: [
       { image: 'ai-component-library/01-documentos.jpg', title: 'La documentación de la empresa', text: 'Componentes, procedimientos, conceptos y referencias en un solo lugar, ordenados por tipo, tecnología y proyecto.' },

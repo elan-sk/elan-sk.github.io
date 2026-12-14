@@ -27,7 +27,7 @@ const recentCards = cards.slice(0, 13);
 check('17 tarjetas de proyecto (13 recientes + 4 antiguos)', cards.length === 17, `tarjetas: ${cards.length}`);
 check('Enlaces de tarjetas solo hacia direcciones aprobadas', cards.flatMap(cardLinks).every((url) => allowedLinks.includes(url)), cards.flatMap(cardLinks).filter((url) => !allowedLinks.includes(url)).join(' '));
 check('Todos los enlaces aprobados aparecen', allowedLinks.every((url) => cards.flatMap(cardLinks).includes(url)));
-check('Proyectos personales sin enlaces', personalCards.every((card) => cardLinks(card).length === 0));
+check('Proyectos personales sin enlaces (salvo la parte pública de la biblioteca)', personalCards.every((card) => cardLinks(card).every((url) => url === 'https://biblioteca.depura-creatividad.com/')));
 check('Enlaces de tarjetas abren en pestaña nueva con noopener', cards.every((card) => (card.match(/<a\s[^>]*>/g) ?? []).filter((tag) => !/data-project-link/.test(tag)).every((tag) => /target="_blank"/.test(tag) && /noopener/.test(tag))));
 check('Galerías de 3 a 6 imágenes en los recientes (ProjectManagerSK hasta 9, Rino hasta 13)', recentCards.every((card) => slideCount(card) >= 3 && slideCount(card) <= (card.includes('data-project="Rino') ? 13 : card.includes('ProjectManagerSK') ? 9 : 6)), recentCards.map(slideCount).join(','));
 check('Proyectos antiguos con una sola imagen ampliable', cards.slice(13).every((card) => slideCount(card) === 1));
@@ -41,7 +41,7 @@ check('Todas las imágenes tienen alt', (html.match(/<img(?![^>]*\balt\b)[^>]*>/
 check('Sin diplomas ni carpeta Estudios', !/Estudios\/|BACHILLERATO|PREGRADO|TECNICO SENA|ESP ING/i.test(html) && !existsSync(join(dist, 'images', 'Estudios')));
 check('Sin teléfono, Facebook ni WhatsApp', !/313\s?583|facebook\.com|wa\.me/i.test(html));
 check('Correo, LinkedIn y GitHub presentes', html.includes('mailto:elan-sk@hotmail.com') && html.includes('linkedin.com/in/') && html.includes('github.com/elan-sk'));
-check('Etiqueta «Proyecto personal» en 5 proyectos', personalCards.length === 5, `tarjetas: ${personalCards.length}`);
+check('Etiqueta «Proyecto personal» en 6 proyectos', personalCards.length === 6, `tarjetas: ${personalCards.length}`);
 check('Perfil AI Engineer en inicio, título y bloque IA aplicada', /<title>[^<]*AI Engineer/.test(html) && html.includes('id="ia-aplicada-title"') && count(/AI Engineer/g) >= 3);
 check('Secciones en orden', ['id="inicio"', 'id="perfil"', 'id="proyectos"', 'id="experiencia"', 'id="estudios"', 'id="docencia-title"', 'id="contacto"'].every((id, i, all) => i === 0 || html.indexOf(all[i - 1]) < html.indexOf(id)));
 check('Open Graph con imagen', /property="og:image" content="https:\/\/elan-sk\.github\.io\//.test(html));
