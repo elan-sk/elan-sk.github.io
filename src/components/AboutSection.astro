@@ -152,6 +152,18 @@ import TechTag from './TechTag.astro';
     font-size: 0.9688rem;
   }
 
+  .ai :global(.project-reference) {
+    color: var(--color-orange);
+  }
+
+  .ai :global(.project-reference:hover) {
+    color: #fff;
+  }
+
+  .ai :global(.project-reference:focus-visible) {
+    outline-color: var(--color-orange);
+  }
+
   @media (min-width: 768px) {
     .ai__grid {
       grid-template-columns: repeat(2, 1fr);
