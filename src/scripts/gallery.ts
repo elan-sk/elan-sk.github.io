@@ -17,6 +17,45 @@ if (dialog) {
   let pointerStart: number | null = null;
   let pointerMoved = 0;
 
+  const animationFiles = new Map<string, Promise<Blob>>();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const loadAnimation = (url: string) => {
+    let file = animationFiles.get(url);
+    if (!file) {
+      file = fetch(url).then((response) => response.blob());
+      animationFiles.set(url, file);
+    }
+    return file;
+  };
+
+  const stopAnimation = (image: HTMLImageElement) => {
+    if (image.src.startsWith('blob:')) URL.revokeObjectURL(image.src);
+    image.removeAttribute('src');
+    delete image.dataset.playing;
+  };
+
+  const playAnimation = async (image: HTMLImageElement) => {
+    if (reducedMotion.matches) {
+      image.src = image.dataset.still!;
+      return;
+    }
+    const turn = String(Number(image.dataset.turn ?? '0') + 1);
+    image.dataset.turn = turn;
+    image.dataset.playing = 'true';
+    const file = await loadAnimation(image.dataset.animation!);
+    if (image.dataset.turn === turn && image.dataset.playing) image.src = URL.createObjectURL(file);
+  };
+
+  const syncAnimations = () => {
+    slides.forEach((slide, position) => {
+      const image = slide.querySelector<HTMLImageElement>('img[data-animation]');
+      if (!image) return;
+      stopAnimation(image);
+      if (position === current) void playAnimation(image);
+    });
+  };
+
   const zoomedMedia = () => viewport.querySelector<HTMLElement>('.gallery-slide__media[data-zoomed="true"]');
 
   const setOrigin = (media: HTMLElement, event: PointerEvent | MouseEvent) => {
@@ -49,6 +88,7 @@ if (dialog) {
     });
     dots.querySelectorAll('button').forEach((dot, position) => dot.setAttribute('aria-current', String(position === current)));
     counter.textContent = `${current + 1} / ${slides.length}`;
+    syncAnimations();
   };
 
   const open = (trigger: HTMLElement) => {
@@ -147,6 +187,7 @@ if (dialog) {
   });
 
   dialog.addEventListener('close', () => {
+    viewport.querySelectorAll<HTMLImageElement>('img[data-animation]').forEach(stopAnimation);
     viewport.replaceChildren();
     opener?.focus();
   });
