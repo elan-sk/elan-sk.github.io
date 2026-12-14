@@ -76,7 +76,12 @@ const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
       {slides.map((slide, index) => (
         <figure class="gallery-slide" hidden={index > 0}>
           <div class="gallery-slide__media">
-            {slide.metadata && (
+            {slide.animation && slide.metadata ? (
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset={slide.metadata.src} />
+                <img src={slide.animation} alt={slide.title} width={slide.metadata.width} height={slide.metadata.height} loading="lazy" decoding="async" />
+              </picture>
+            ) : slide.metadata && (
               <Picture src={slide.metadata} formats={['avif', 'webp']} widths={[800, 1280, 1600]} sizes="(min-width: 1024px) 56rem, 100vw" alt={slide.title} loading="eager" />
             )}
           </div>

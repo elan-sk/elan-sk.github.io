@@ -9,6 +9,7 @@ export interface ProjectLink {
 
 export interface GallerySlide {
   image: string;
+  animation?: string;
   title: string;
   text: string;
 }
@@ -71,6 +72,31 @@ export const projects: Project[] = [
       { image: 'ai-component-library/04-codigo.jpg', title: 'El código listo para reutilizar', text: 'Cada archivo con su lenguaje, ubicación y rol, para copiarlo o para que un agente lo adapte a un proyecto nuevo.' },
       { image: 'ai-component-library/05-guia-agentes.jpg', title: 'Instructivos y procedimientos', text: 'Las normas y los pasos de la empresa: preparar un proyecto, trabajar con SDD o dejar listo un agente de IA.' },
       { image: 'ai-component-library/06-mcp.jpg', title: 'Conectada a la IA por MCP', text: 'Los agentes consultan la biblioteca antes de construir para reutilizar lo que ya existe, y al terminar documentan el componente nuevo.' },
+    ],
+  },
+  {
+    id: 'rino',
+    title: 'Rino · asistente de voz',
+    context: 'Proyecto propio · Linux',
+    description: 'Asistente de escritorio con la forma del perro de Elan: se activa por voz, controla el equipo, consulta los sistemas de trabajo y pide permiso antes de cambiar algo.',
+    technologies: ['python', 'claude'],
+    screenshot: 'rino/intro.webp',
+    screenshotAlt: 'Rino, un perro animado, con un globo de texto',
+    privateCode: true,
+    gallery: [
+      { image: 'rino/intro.webp', animation: '/rino/intro.webp', title: 'Rino, el perro de Elan', text: 'Un asistente de escritorio con la forma de Rino, el perro de Elan. Vive sobre las demás ventanas, se llama con un atajo, desde la bandeja del sistema o por voz, y responde hablando y por escrito.\n\nDibujo base: «Boxer Puppy», de Mauricio Sordille (LottieFiles), adaptado a sus colores y animado por piezas.' },
+      { image: 'rino/wake.webp', animation: '/rino/wake.webp', title: 'Activación por voz', text: 'Basta decir «Hola Rino», solo o seguido de la orden. El nombre se reconoce en el propio equipo, sin enviar audio a internet, y la escucha se puede pausar en lugares ruidosos.' },
+      { image: 'rino/listen.webp', animation: '/rino/listen.webp', title: 'IA local y Claude', text: 'El asistente puede funcionar por completo con un modelo de IA local, y así se planteó y se probó. La memoria del equipo de Elan no alcanzaba para mantenerlo cargado mientras trabaja, así que el razonamiento pasó a **Claude**: un modelo económico para lo cotidiano y uno más potente para programación y proyectos.\n\nLa voz, el reconocimiento de habla y la activación siguen siendo locales.' },
+      { image: 'rino/write.webp', animation: '/rino/write.webp', title: 'Escribir en vez de hablar', text: 'Cuando no conviene hablar, se escribe. Puede crear documentos y entrega el archivo con botones para abrirlo.' },
+      { image: 'rino/system.webp', animation: '/rino/system.webp', title: 'Control del equipo', text: 'Volumen, brillo, música, bloqueo, programas abiertos, memoria y disco. Las órdenes simples se resuelven al instante, sin consultar a la IA.' },
+      { image: 'rino/files.webp', animation: '/rino/files.webp', title: 'Archivos con permiso', text: 'Lee y busca sin preguntar. Antes de modificar, mover o borrar algo, dice exactamente qué va a hacer y espera la aprobación.' },
+      { image: 'rino/mail.webp', animation: '/rino/mail.webp', title: 'Correo', text: 'Conectado a Betterbird: busca y resume mensajes y guarda borradores. No puede enviar ni borrar nada.' },
+      { image: 'rino/company.webp', animation: '/rino/company.webp', title: 'Sistemas de la empresa', text: 'Consulta ProjectManagerSK sobre tareas, fechas y avances, y busca en la biblioteca de código antes de construir algo que ya existe.' },
+      { image: 'rino/reminder.webp', animation: '/rino/reminder.webp', title: 'Recordatorios', text: 'Se piden con palabras normales. A la hora aparece solo, con opción de posponerlo; si hay una reunión, espera a que termine.' },
+      { image: 'rino/attachments.webp', animation: '/rino/attachments.webp', title: 'Documentos adjuntos', text: 'Se arrastran sobre el perro y se quita cada uno por separado antes de pedir qué hacer con ellos.' },
+      { image: 'rino/screen.webp', animation: '/rino/screen.webp', title: 'Ayuda sobre lo que se está viendo', text: 'Si la pregunta depende de la pantalla, toma una captura para entender el contexto. Solo lo hace cuando la necesita.' },
+      { image: 'rino/choices.webp', animation: '/rino/choices.webp', title: 'Preguntas con opciones', text: 'Cuando hay que decidir, abre una ventana con cada alternativa explicada, permite marcar varias y muestra el código con un botón para copiarlo.' },
+      { image: 'rino/gestures.webp', animation: '/rino/gestures.webp', title: 'Personalidad', text: 'Mientras espera tiene gestos propios en orden aleatorio, y una barra de avance y un aviso al terminar acompañan las tareas largas.' },
     ],
   },
   {

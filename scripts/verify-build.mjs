@@ -23,14 +23,14 @@ const allowedLinks = [
 const cardLinks = (card) => [...card.matchAll(/<a[^>]*href="([^"]+)"/g)].map((match) => match[1].replaceAll('&amp;', '&'));
 const slideCount = (card) => (card.match(/class="gallery-slide"/g) ?? []).length;
 const privateCards = cards.filter((card) => card.includes('Código privado'));
-const recentCards = cards.slice(0, 12);
-check('16 tarjetas de proyecto (12 recientes + 4 antiguos)', cards.length === 16, `tarjetas: ${cards.length}`);
+const recentCards = cards.slice(0, 13);
+check('17 tarjetas de proyecto (13 recientes + 4 antiguos)', cards.length === 17, `tarjetas: ${cards.length}`);
 check('Enlaces de tarjetas solo hacia direcciones aprobadas', cards.flatMap(cardLinks).every((url) => allowedLinks.includes(url)), cards.flatMap(cardLinks).filter((url) => !allowedLinks.includes(url)).join(' '));
 check('Todos los enlaces aprobados aparecen', allowedLinks.every((url) => cards.flatMap(cardLinks).includes(url)));
 check('Proyectos privados sin enlaces (salvo la parte pública de la biblioteca)', privateCards.every((card) => cardLinks(card).every((url) => url === 'https://biblioteca.depura-creatividad.com/')));
 check('Enlaces de tarjetas abren en pestaña nueva con noopener', cards.every((card) => (card.match(/<a\s[^>]*>/g) ?? []).every((tag) => /target="_blank"/.test(tag) && /noopener/.test(tag))));
-check('Galerías de 3 a 6 imágenes en los recientes (ProjectManagerSK hasta 9)', recentCards.every((card) => slideCount(card) >= 3 && slideCount(card) <= (card.includes('ProjectManagerSK') ? 9 : 6)), recentCards.map(slideCount).join(','));
-check('Proyectos antiguos con una sola imagen ampliable', cards.slice(12).every((card) => slideCount(card) === 1));
+check('Galerías de 3 a 6 imágenes en los recientes (ProjectManagerSK hasta 9, Rino hasta 13)', recentCards.every((card) => slideCount(card) >= 3 && slideCount(card) <= (card.includes('data-project="Rino') ? 13 : card.includes('ProjectManagerSK') ? 9 : 6)), recentCards.map(slideCount).join(','));
+check('Proyectos antiguos con una sola imagen ampliable', cards.slice(13).every((card) => slideCount(card) === 1));
 check('Cada tarjeta abre la ventana de imágenes', cards.every((card) => card.includes('data-gallery-open')));
 check('Existe la ventana de galería', /<dialog[^>]*data-gallery/.test(html));
 check('Cada tarjeta tiene imagen o fondo de marca', cards.every((card) => /<img[\s>]/.test(card) || /project-card__placeholder/.test(card)), `sin captura real: ${cards.filter((card) => !/<img[\s>]/.test(card)).length}`);
@@ -38,7 +38,7 @@ check('Todas las imágenes tienen alt', (html.match(/<img(?![^>]*\balt\b)[^>]*>/
 check('Sin diplomas ni carpeta Estudios', !/Estudios\/|BACHILLERATO|PREGRADO|TECNICO SENA|ESP ING/i.test(html) && !existsSync(join(dist, 'images', 'Estudios')));
 check('Sin teléfono, Facebook ni WhatsApp', !/313\s?583|facebook\.com|wa\.me/i.test(html));
 check('Correo, LinkedIn y GitHub presentes', html.includes('mailto:elan-sk@hotmail.com') && html.includes('linkedin.com/in/') && html.includes('github.com/elan-sk'));
-check('Etiqueta «Código privado» en 4 proyectos', privateCards.length === 4, `tarjetas: ${privateCards.length}`);
+check('Etiqueta «Código privado» en 5 proyectos', privateCards.length === 5, `tarjetas: ${privateCards.length}`);
 check('Perfil AI Engineer en inicio, título y bloque IA aplicada', /<title>[^<]*AI Engineer/.test(html) && html.includes('id="ia-aplicada-title"') && count(/AI Engineer/g) >= 3);
 check('Secciones en orden', ['id="inicio"', 'id="perfil"', 'id="proyectos"', 'id="experiencia"', 'id="estudios"', 'id="docencia-title"', 'id="contacto"'].every((id, i, all) => i === 0 || html.indexOf(all[i - 1]) < html.indexOf(id)));
 check('Open Graph con imagen', /property="og:image" content="https:\/\/elan-sk\.github\.io\//.test(html));
