@@ -24,9 +24,9 @@ export const appliedAi = {
   items: [
     { title: 'Agentes en el desarrollo', text: 'Desarrollo guiado por especificaciones con agentes de IA: especificación, plan, código, pruebas y documentación, con aprobaciones en cada paso.' },
     { title: 'Decenas de skills propias', text: 'Instrucciones y herramientas reutilizables para Claude Code y Codex: CMS, diseño, pruebas, despliegue y gestión de proyectos.' },
-    { title: 'IA dentro de los productos', text: 'Asistente con chat y voz en ProjectManagerSK, conexión de agentes por API a tareas y proyectos, y conexión IA para que un agente cree y edite el contenido de un sitio en su CMS.' },
+    { title: 'IA dentro de los productos', text: 'Asistente con chat y voz en [ProjectManagerSK](#project-manager-sk), conexión de agentes por API a tareas y proyectos, y conexión IA para que un agente cree y edite el contenido de un sitio en su CMS.' },
     { title: 'Servidores MCP e integraciones', text: 'Conecta los modelos con navegadores, documentación, bases de datos y servicios externos mediante MCP y APIs.' },
     { title: 'Lens-SK', text: 'Barra de depuración visual que envía al agente el elemento elegido en el navegador para pedir cambios reales sobre el código.' },
-    { title: 'Adopción en equipo', text: 'Lleva el desarrollo asistido por IA a equipos completos, con bibliotecas de componentes y normas que los agentes consultan.' },
+    { title: 'Adopción en equipo', text: 'Lleva el desarrollo asistido por IA a equipos completos, con [bibliotecas de componentes](#ai-component-library) y normas que los agentes consultan.' },
   ],
 };

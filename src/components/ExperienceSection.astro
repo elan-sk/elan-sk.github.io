@@ -1,5 +1,6 @@
 ---
 import { experience } from '../data/experience';
+import RichText from './RichText.astro';
 import SectionHeading from './SectionHeading.astro';
 ---
 
@@ -21,7 +22,7 @@ import SectionHeading from './SectionHeading.astro';
               {item.location && <span class="timeline__location"> · {item.location}</span>}
             </p>
             <ul class="timeline__highlights">
-              {item.highlights.map((highlight) => <li>{highlight}</li>)}
+              {item.highlights.map((highlight) => <li><RichText text={highlight} /></li>)}
             </ul>
           </div>
         </li>

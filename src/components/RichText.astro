@@ -1,0 +1,42 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts = text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(#[a-z0-9-]+\))/).map((part) => {
+  const link = part.match(/^\[([^\]]+)\]\(#([a-z0-9-]+)\)$/);
+  if (link) return { kind: 'link', label: link[1], id: link[2] };
+  const strong = part.match(/^\*\*(.+)\*\*$/);
+  return strong ? { kind: 'strong', label: strong[1], id: '' } : { kind: 'text', label: part, id: '' };
+});
+---
+
+{parts.map((part) =>
+  part.kind === 'link' ? (
+    <a class="project-reference" href={`#${part.id}-title`} data-project-link={part.id}>{part.label}</a>
+  ) : part.kind === 'strong' ? (
+    <strong>{part.label}</strong>
+  ) : (
+    part.label
+  ),
+)}
+
+<style>
+  .project-reference {
+    color: var(--color-red);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .project-reference:hover {
+    color: var(--color-orange-ink);
+  }
+
+  .project-reference:focus-visible {
+    outline: 3px solid var(--color-red);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+</style>

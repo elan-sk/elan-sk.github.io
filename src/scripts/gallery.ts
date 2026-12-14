@@ -81,6 +81,17 @@ if (dialog) {
   };
 
   document.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-project-link]');
+    if (!link) return;
+    const card = document.querySelector<HTMLElement>(`article[data-project-id="${link.dataset.projectLink}"]`);
+    const trigger = card?.querySelector<HTMLElement>('[data-gallery-open]');
+    if (!card || !trigger) return;
+    event.preventDefault();
+    card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    open(trigger);
+  });
+
+  document.addEventListener('click', (event) => {
     const trigger = (event.target as HTMLElement).closest<HTMLElement>('[data-gallery-open]');
     if (trigger) open(trigger);
   });
