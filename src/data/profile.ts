@@ -3,7 +3,7 @@ export const profile = {
   shortName: 'Elan',
   brand: 'ELAN-SK',
   role: 'Desarrollador full stack · AI Engineer',
-  location: 'Quibdó, Colombia · disponible en remoto',
+  location: 'Quibdó, Colombia · trabajo remoto',
   headline: ['Elan Francisco', 'Perea Asprilla.'],
   tagline: 'Desarrollador full stack y AI Engineer apasionado por la programación: construye productos y sitios que resuelven problemas reales y lleva la IA al centro del proceso y de las aplicaciones.',
   summary: [
