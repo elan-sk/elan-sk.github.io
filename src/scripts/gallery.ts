@@ -15,8 +15,6 @@ if (dialog) {
   let current = 0;
   let opener: HTMLElement | null = null;
   let projectId = '';
-  const copy = dialog.querySelector<HTMLButtonElement>('[data-gallery-copy]')!;
-  const copyLabel = copy.querySelector<HTMLElement>('[data-gallery-copy-label]')!;
   const HASH_PATTERN = /^#proyecto\/([a-z0-9-]+)(?:\/(\d+))?$/;
 
   const syncHash = () => {
@@ -142,21 +140,6 @@ if (dialog) {
     card.scrollIntoView({ block: 'center', behavior: 'instant' });
     open(trigger, Number(match[2] ?? '1') - 1);
   };
-
-  let copyTimer: number | undefined;
-  copy.addEventListener('click', async () => {
-    syncHash();
-    const slide = slides.length > 1 && current > 0 ? `?imagen=${current + 1}` : '';
-    let copied = true;
-    try {
-      await navigator.clipboard.writeText(`${location.origin}/proyecto/${projectId}/${slide}`);
-    } catch {
-      copied = false;
-    }
-    copyLabel.textContent = copied ? 'Enlace copiado' : 'Copie la dirección del navegador';
-    window.clearTimeout(copyTimer);
-    copyTimer = window.setTimeout(() => (copyLabel.textContent = 'Copiar enlace'), 2200);
-  });
 
   window.addEventListener('hashchange', () => {
     if (HASH_PATTERN.test(location.hash)) openFromHash();

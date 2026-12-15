@@ -6,10 +6,6 @@ import Icon from './Icon.astro';
   <div class="gallery__panel">
     <div class="gallery__top">
       <h2 class="gallery__title" id="gallery-title" data-gallery-title></h2>
-      <button type="button" class="gallery__copy" data-gallery-copy>
-        <Icon name="link" />
-        <span data-gallery-copy-label aria-live="polite">Copiar enlace</span>
-      </button>
       <button type="button" class="gallery__close" aria-label="Cerrar galería" data-gallery-close>
         <Icon name="close" />
       </button>
@@ -78,39 +74,6 @@ import Icon from './Icon.astro';
 
   .gallery__title {
     font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  }
-
-  .gallery__copy {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-left: auto;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: var(--color-surface);
-    color: var(--color-ink);
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-      background-color 0.25s,
-      border-color 0.25s;
-  }
-
-  .gallery__copy:hover {
-    border-color: var(--color-orange);
-    background: var(--color-orange-soft);
-  }
-
-  .gallery__copy:focus-visible {
-    outline: 3px solid var(--color-red);
-    outline-offset: 2px;
-  }
-
-  .gallery__copy :global(svg) {
-    width: 1.125rem;
-    height: 1.125rem;
   }
 
   .gallery__close,
