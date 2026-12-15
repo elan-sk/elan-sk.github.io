@@ -1,0 +1,47 @@
+---
+import { getImage } from 'astro:assets';
+import { getScreenshot, legacyProjects, projects } from '../../data/projects';
+import { profile } from '../../data/profile';
+
+export function getStaticPaths() {
+  return [...projects, ...legacyProjects].map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const plain = (text: string) => text.replace(/\[([^\]]+)\]\(#[a-z0-9-]+\)/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1');
+const title = `${project.title} · Elan Francisco Perea`;
+const description = plain(project.description);
+const metadata = getScreenshot(project.screenshot);
+const image = metadata ? await getImage({ src: metadata, width: 1200, format: 'jpeg' }) : undefined;
+const pageUrl = new URL(`/proyecto/${project.id}/`, profile.siteUrl).href;
+const imageUrl = image ? new URL(image.src, profile.siteUrl).href : undefined;
+const target = `/#proyecto/${project.id}`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:alt" content={project.screenshotAlt} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <script is:inline define:vars={{ target }}>
+      const slide = Number(new URLSearchParams(location.search).get('imagen'));
+      location.replace(slide > 1 ? `${target}/${slide}` : target);
+    </script>
+  </head>
+  <body>
+    <p>Abriendo <a href={target}>{project.title}</a>…</p>
+  </body>
+</html>

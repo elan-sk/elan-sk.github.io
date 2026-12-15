@@ -14,6 +14,16 @@ if (dialog) {
   let slides: HTMLElement[] = [];
   let current = 0;
   let opener: HTMLElement | null = null;
+  let projectId = '';
+  const copy = dialog.querySelector<HTMLButtonElement>('[data-gallery-copy]')!;
+  const copyLabel = copy.querySelector<HTMLElement>('[data-gallery-copy-label]')!;
+  const HASH_PATTERN = /^#proyecto\/([a-z0-9-]+)(?:\/(\d+))?$/;
+
+  const syncHash = () => {
+    if (!dialog.open || !projectId) return;
+    const suffix = slides.length > 1 && current > 0 ? `/${current + 1}` : '';
+    history.replaceState(null, '', `${location.pathname}${location.search}#proyecto/${projectId}${suffix}`);
+  };
   let pointerStart: number | null = null;
   let pointerMoved = 0;
 
@@ -89,14 +99,16 @@ if (dialog) {
     dots.querySelectorAll('button').forEach((dot, position) => dot.setAttribute('aria-current', String(position === current)));
     counter.textContent = `${current + 1} / ${slides.length}`;
     syncAnimations();
+    syncHash();
   };
 
-  const open = (trigger: HTMLElement) => {
+  const open = (trigger: HTMLElement, startIndex = 0) => {
     const card = trigger.closest('[data-project]');
     const template = card?.querySelector<HTMLTemplateElement>('template[data-gallery-slides]');
     if (!card || !template) return;
 
     opener = trigger;
+    projectId = card.getAttribute('data-project-id') ?? '';
     title.textContent = card.getAttribute('data-project') ?? '';
     viewport.replaceChildren(template.content.cloneNode(true));
     slides = [...viewport.querySelectorAll<HTMLElement>('.gallery-slide')];
@@ -116,9 +128,41 @@ if (dialog) {
       }),
     );
 
-    show(0);
     dialog.showModal();
+    show(Math.min(Math.max(startIndex, 0), slides.length - 1));
   };
+
+  const openFromHash = () => {
+    const match = HASH_PATTERN.exec(location.hash);
+    if (!match) return;
+    const card = document.querySelector<HTMLElement>(`article[data-project-id="${match[1]}"]`);
+    const trigger = card?.querySelector<HTMLElement>('[data-gallery-open]');
+    if (!card || !trigger) return;
+    if (dialog.open) dialog.close();
+    card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    open(trigger, Number(match[2] ?? '1') - 1);
+  };
+
+  let copyTimer: number | undefined;
+  copy.addEventListener('click', async () => {
+    syncHash();
+    const slide = slides.length > 1 && current > 0 ? `?imagen=${current + 1}` : '';
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(`${location.origin}/proyecto/${projectId}/${slide}`);
+    } catch {
+      copied = false;
+    }
+    copyLabel.textContent = copied ? 'Enlace copiado' : 'Copie la dirección del navegador';
+    window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => (copyLabel.textContent = 'Copiar enlace'), 2200);
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (HASH_PATTERN.test(location.hash)) openFromHash();
+    else if (dialog.open) dialog.close();
+  });
+  openFromHash();
 
   document.addEventListener('click', (event) => {
     const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-project-link]');
@@ -187,6 +231,8 @@ if (dialog) {
   });
 
   dialog.addEventListener('close', () => {
+    if (HASH_PATTERN.test(location.hash)) history.replaceState(null, '', `${location.pathname}${location.search}`);
+    projectId = '';
     viewport.querySelectorAll<HTMLImageElement>('img[data-animation]').forEach(stopAnimation);
     viewport.replaceChildren();
     opener?.focus();
