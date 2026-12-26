@@ -8,3 +8,4 @@
 - 2026-12-15 — Enlaces compartibles: la galería de cada proyecto se abre con `#proyecto/<id>` o `#proyecto/<id>/<n>` (n = imagen).
 - 2026-12-15 — Enlace para compartir: `/proyecto/<id>/` (y `?imagen=n`) es una página con vista previa propia (título, descripción, captura) que redirige a `/#proyecto/<id>`. Se genera desde projects + legacyProjects.
 - 2026-12-15 — NO agregar botones ni controles que el usuario no pidió (se quitó «Copiar enlace»): el enlace se copia de la barra de direcciones.
+- 2026-12-26 — Rino: diapositiva «Chat ampliado» al final de la galería (así no cambian los enlaces `#proyecto/rino/<n>` ya compartidos), con la interfaz real y datos inventados.

@@ -97,6 +97,7 @@ export const projects: Project[] = [
       { image: 'rino/screen.webp', animation: '/rino/screen.webp', title: 'Ayuda sobre lo que se está viendo', text: 'Si la pregunta depende de la pantalla, toma una captura para entender el contexto. Solo lo hace cuando la necesita.' },
       { image: 'rino/choices.webp', animation: '/rino/choices.webp', title: 'Preguntas con opciones', text: 'Cuando hay que decidir, abre una ventana con cada alternativa explicada, permite marcar varias y muestra el código con un botón para copiarlo.' },
       { image: 'rino/gestures.webp', animation: '/rino/gestures.webp', title: 'Personalidad', text: 'Mientras espera tiene gestos propios en orden aleatorio, y una barra de avance y un aviso al terminar acompañan las tareas largas.' },
+      { image: 'rino/chat.webp', animation: '/rino/chat.webp', title: 'Chat ampliado', text: 'Para conversaciones largas, el globo se convierte en una ventana de chat que se puede maximizar o dejar al lado de otro programa. Conserva las charlas anteriores para retomarlas, recibe archivos y resuelve ahí mismo las preguntas y los permisos.' },
     ],
   },
   {
