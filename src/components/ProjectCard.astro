@@ -19,7 +19,7 @@ const slides = (variant === 'featured' && project.gallery?.length
   : [{ image: project.screenshot, title: project.title, text: project.description }]
 ).map((slide) => ({ ...slide, metadata: getScreenshot(slide.image) }));
 const galleryLabel = slides.length > 1 ? `Ver galería de ${project.title} (${slides.length} imágenes)` : `Ver imagen de ${project.title} en grande`;
-const linkIcons = { page: 'external', code: 'code', video: 'play', buy: 'cart' } as const;
+const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
 ---
 
 <article class:list={['project-card', `project-card--${variant}`]} aria-labelledby={titleId} data-project={project.title} data-project-id={project.id} data-reveal>
@@ -56,7 +56,7 @@ const linkIcons = { page: 'external', code: 'code', video: 'play', buy: 'cart' }
       <ul role="list" class="project-card__links">
         {project.links.map((link) => (
           <li>
-            <a class:list={['project-card__link', link.kind === 'buy' && 'project-card__link--buy']} href={link.url} target="_blank" rel="noopener noreferrer">
+            <a class="project-card__link" href={link.url} target="_blank" rel="noopener noreferrer">
               <Icon name={linkIcons[link.kind]} />
               {link.label}
               <span class="sr-only">de {project.title} (se abre en una pestaña nueva)</span>
@@ -180,19 +180,6 @@ const linkIcons = { page: 'external', code: 'code', video: 'play', buy: 'cart' }
   .project-card__link :global(svg) {
     width: 1rem;
     height: 1rem;
-  }
-
-  .project-card__link--buy {
-    min-height: 2.5rem;
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    background: var(--color-red);
-    color: #fff;
-  }
-
-  .project-card__link--buy:hover {
-    background: var(--color-orange-ink);
-    text-decoration: none;
   }
 
   .project-card__link:hover {
