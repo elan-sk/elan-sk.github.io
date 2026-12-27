@@ -4,7 +4,7 @@ import type { TechnologyId } from './technologies';
 export interface ProjectLink {
   label: string;
   url: string;
-  kind: 'page' | 'code' | 'video';
+  kind: 'page' | 'code' | 'video' | 'buy';
 }
 
 export interface GallerySlide {
@@ -162,6 +162,7 @@ export const projects: Project[] = [
     screenshot: 'precio-justo.png',
     screenshotAlt: 'Pantalla principal de PrecioJusto',
     personal: true,
+    links: [{ label: 'Comprar en Gumroad', url: 'https://elansk.gumroad.com/l/preciojusto', kind: 'buy' }],
     gallery: [
       { image: 'precio-justo/01-cotizaciones.png', title: 'Cotizaciones', text: 'Cada producto muestra su precio por unidad, el costo de elaboración y la ganancia del lote.' },
       { image: 'precio-justo/02-desglose.png', title: 'Así se calculó', text: 'Asistente por pasos que suma insumos, servicios, nómina e impuestos y explica de dónde sale el precio final.' },
