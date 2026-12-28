@@ -13,7 +13,7 @@ interface Props {
 const { project, variant = 'featured' } = Astro.props;
 const screenshot = getScreenshot(project.screenshot);
 const titleId = `${project.id}-title`;
-const imageSizes = variant === 'featured' ? '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 200px, 40vw';
+const imageSizes = variant === 'featured' ? '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 200px, 100vw';
 const slides = (variant === 'featured' && project.gallery?.length
   ? project.gallery
   : [{ image: project.screenshot, title: project.title, text: project.description }]
@@ -29,7 +29,7 @@ const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
         <Picture
           src={screenshot}
           formats={['avif', 'webp']}
-          widths={variant === 'featured' ? [400, 640, 800] : [240, 400]}
+          widths={variant === 'featured' ? [400, 640, 800] : [240, 400, 640, 800]}
           sizes={imageSizes}
           alt={project.screenshotAlt}
           class="project-card__image"
@@ -261,16 +261,21 @@ const linkIcons = { page: 'external', code: 'code', video: 'play' } as const;
   }
 
   .project-card--compact {
-    flex-direction: row;
     border-radius: var(--radius-md);
   }
 
-  .project-card--compact .project-card__media {
-    flex: 0 0 38%;
-    aspect-ratio: auto;
-    min-height: 100%;
-    border-bottom: 0;
-    border-right: 1px solid var(--color-line);
+  @media (min-width: 768px) {
+    .project-card--compact {
+      flex-direction: row;
+    }
+
+    .project-card--compact .project-card__media {
+      flex: 0 0 38%;
+      aspect-ratio: auto;
+      min-height: 100%;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-line);
+    }
   }
 
   .project-card--compact .project-card__body {

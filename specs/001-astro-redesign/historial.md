@@ -121,3 +121,4 @@
 - 2026-12-09 — Banner del inicio en celular y tableta (menos de 1024 px): texto, etiqueta, ubicación y botones centrados bajo la foto centrada. En escritorio sigue a la izquierda junto a la foto.
 - 2026-12-09 — Texto de «Conectar IA» reescrito más claro, en dos párrafos (pedido del usuario).
 - 2026-12-09 — Curso de Globant corregido según el certificado: «Bootcamp de React», Globant University · Río Software, oct–dic 2024 (antes decía 2019). Movido a su lugar por año en Formación y en cv.md.
+- 2026-12-28 — Proyectos antiguos en celular (menos de 768 px): imagen arriba y datos abajo (pedido del usuario). Desde 768 px siguen lado a lado.
