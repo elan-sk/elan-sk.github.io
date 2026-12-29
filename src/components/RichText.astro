@@ -4,9 +4,11 @@ interface Props {
 }
 
 const { text } = Astro.props;
-const parts = text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(#[a-z0-9-]+\))/).map((part) => {
+const parts = text.split(/(\*\*.+?\*\*|\[[^\]]+\]\((?:#[a-z0-9-]+|https:\/\/[^\s)]+)\))/).map((part) => {
   const link = part.match(/^\[([^\]]+)\]\(#([a-z0-9-]+)\)$/);
   if (link) return { kind: 'link', label: link[1], id: link[2] };
+  const external = part.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/);
+  if (external) return { kind: 'external', label: external[1], id: external[2] };
   const strong = part.match(/^\*\*(.+)\*\*$/);
   return strong ? { kind: 'strong', label: strong[1], id: '' } : { kind: 'text', label: part, id: '' };
 });
@@ -15,6 +17,8 @@ const parts = text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(#[a-z0-9-]+\))/).map((part) =
 {parts.map((part) =>
   part.kind === 'link' ? (
     <a class="project-reference" href={`#${part.id}-title`} data-project-link={part.id}>{part.label}</a>
+  ) : part.kind === 'external' ? (
+    <a class="project-reference" href={part.id} target="_blank" rel="noopener">{part.label}</a>
   ) : part.kind === 'strong' ? (
     <strong>{part.label}</strong>
   ) : (

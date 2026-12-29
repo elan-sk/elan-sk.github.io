@@ -18,6 +18,7 @@ export const experience: ExperienceItem[] = [
       'Lidera el equipo de desarrollo y la gestión de los proyectos, de la planeación a la entrega, sin dejar de programar.',
       'Sitios y aplicaciones para clientes de la agencia en WordPress, Drupal, Next.js y Astro, como el multisitio Drupal de [Palmaco, Palmarote y ESC](#palm-multisite).',
       'Implementó el desarrollo asistido por IA en la empresa: [biblioteca de componentes](#ai-component-library), flujos con agentes y el gestor de proyectos [ProjectManagerSK](#project-manager-sk).',
+      '[La Paguer](https://www.lapaguer.com/): empresa filial de Depura Creatividad, dedicada a la comunicación para el desarrollo y el impacto social en Quibdó.',
     ],
   },
   {
