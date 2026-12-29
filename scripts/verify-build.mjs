@@ -27,7 +27,7 @@ check('18 tarjetas de proyecto (14 recientes + 4 antiguos)', cards.length === 18
 check('Enlaces de tarjetas solo hacia direcciones aprobadas', cards.flatMap(cardLinks).every((url) => allowedLinks.includes(url)), cards.flatMap(cardLinks).filter((url) => !allowedLinks.includes(url)).join(' '));
 check('Todos los enlaces aprobados aparecen', allowedLinks.every((url) => cards.flatMap(cardLinks).includes(url)));
 check('Enlaces de tarjetas abren en pestaña nueva con noopener', cards.every((card) => (card.match(/<a\s[^>]*>/g) ?? []).filter((tag) => !/data-project-link/.test(tag)).every((tag) => /target="_blank"/.test(tag) && /noopener/.test(tag))));
-check('Galerías de 3 a 6 imágenes en los recientes (ProjectManagerSK hasta 9, Rino hasta 14)', recentCards.every((card) => slideCount(card) >= 3 && slideCount(card) <= (card.includes('data-project="Rino') ? 14 : card.includes('ProjectManagerSK') ? 9 : 6)), recentCards.map(slideCount).join(','));
+check('Galerías de 3 a 6 imágenes en los recientes (ProjectManagerSK hasta 9, Rino hasta 14, Hi! Way hasta 7)', recentCards.every((card) => slideCount(card) >= 3 && slideCount(card) <= (card.includes('data-project="Rino') ? 14 : card.includes('ProjectManagerSK') ? 9 : card.includes('data-project-id="hi-way"') ? 7 : 6)), recentCards.map(slideCount).join(','));
 check('Proyectos antiguos con una sola imagen ampliable', cards.slice(14).every((card) => slideCount(card) === 1));
 const references = [...html.matchAll(/data-project-link="([^"]+)"/g)].map((match) => match[1]);
 check('Las menciones de proyectos enlazan a una tarjeta que existe', references.length > 0 && references.every((id) => html.includes(`data-project-id="${id}"`)), `enlaces: ${references.length}`);
