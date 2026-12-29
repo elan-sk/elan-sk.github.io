@@ -104,7 +104,7 @@ export const projects: Project[] = [
     id: 'hi-way',
     title: 'Hi! Way',
     context: 'Proyecto propio · app de escritorio',
-    description: 'Aplicación de escritorio para aprender inglés con una ruta a la medida, como un viaje por carretera: evalúa cada lección con IA, recomienda qué reforzar según los errores y lleva hasta conversar por voz. Las lecciones son videos gratuitos de YouTube, con el nombre de quien enseña.',
+    description: 'Aplicación de escritorio para aprender inglés con una ruta a la medida: lecciones en video, evaluación con IA y práctica de conversación por voz.',
     technologies: ['python', 'sqlite', 'claude'],
     screenshot: 'hi-way/01-ruta.png',
     screenshotAlt: 'Ruta de aprendizaje de Hi! Way con las lecciones como paradas de una carretera',
